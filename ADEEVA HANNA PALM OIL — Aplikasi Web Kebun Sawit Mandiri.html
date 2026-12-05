@@ -1,0 +1,2427 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#15803d" />
+  <meta name="description" content="Aplikasi web mandiri manajemen kebun kelapa sawit ADEEVA HANNA PALM OIL — Lilik Kurniawan, Baung, Kabupaten Seruyan, Kalimantan Tengah." />
+  <title>ADEEVA HANNA PALM OIL — Web Kebun Sawit</title>
+
+  <!-- Favicon SVG Inline Aman di Semua Mode Buka File -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2315803d'/%3E%3Ccircle cx='32' cy='33' r='22' fill='%23fcfaf4' stroke='%23eab308' stroke-width='3'/%3E%3Ctext x='14' y='40' font-family='sans-serif' font-weight='900' font-size='19' fill='%23ca8a04'%3EA%3C/text%3E%3Ctext x='33' y='40' font-family='sans-serif' font-weight='900' font-size='19' fill='%2314532d'%3EH%3C/text%3E%3C/svg%3E" />
+
+  <!-- Font Inter & Tailwind CSS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+          },
+          colors: {
+            daun: {
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              200: '#bbf7d0',
+              300: '#86efac',
+              500: '#22c55e',
+              600: '#16a34a',
+              700: '#15803d',
+              800: '#166534',
+              900: '#14532d',
+              950: '#052e16'
+            },
+            emas: {
+              50: '#fefce8',
+              100: '#fef9c3',
+              200: '#fef08a',
+              300: '#fde047',
+              400: '#facc15',
+              500: '#eab308',
+              600: '#ca8a04',
+              700: '#a16207',
+              800: '#854d0e'
+            },
+            krem: {
+              50: '#fcfaf4',
+              100: '#f7f3e8',
+              200: '#ede5d1'
+            }
+          },
+          boxShadow: {
+            card: '0 6px 20px -6px rgba(20, 83, 45, 0.08), 0 2px 6px -1px rgba(0, 0, 0, 0.04)',
+            float: '0 14px 30px -8px rgba(21, 128, 61, 0.22)'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #fcfaf4;
+      color: #111827;
+      overflow-x: hidden;
+    }
+    .gold-pill {
+      background: linear-gradient(135deg, #fde047 0%, #eab308 55%, #ca8a04 100%);
+    }
+    .emerald-hero {
+      background: linear-gradient(135deg, #16a34a 0%, #15803d 55%, #14532d 100%);
+    }
+    .modal-backdrop {
+      background-color: rgba(17, 24, 39, 0.56);
+      backdrop-filter: blur(3px);
+    }
+  </style>
+</head>
+<body class="bg-krem-50 text-gray-900 min-h-screen pb-28">
+  <div class="max-w-md mx-auto min-h-screen flex flex-col px-3.5 pt-3 space-y-3.5">
+
+    <!-- ===================================================================== -->
+    <!-- HEADER UTAMA APLIKASI WEB                                             -->
+    <!-- ===================================================================== -->
+    <header class="bg-white rounded-2xl p-3 border border-krem-200 shadow-card flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <!-- Logo Emblem Vektor AH Adeeva Hanna Palm Oil -->
+        <div class="w-11 h-11 rounded-2xl bg-daun-50 border border-emas-300 flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 64 64" class="w-9 h-9" aria-label="Logo ADEEVA HANNA PALM OIL">
+            <circle cx="32" cy="34" r="25" fill="#fcfaf4" stroke="#eab308" stroke-width="2.5" />
+            <path d="M32 9 C23 11, 17 16, 14 23 C20 20, 26 19, 32 20 Z" fill="#15803d" />
+            <path d="M32 9 C41 11, 47 16, 50 23 C44 20, 38 19, 32 20 Z" fill="#16a34a" />
+            <path d="M32 12 C19 14, 11 22, 8 30 C16 26, 24 23, 32 22 Z" fill="#166534" />
+            <path d="M32 12 C45 14, 53 22, 56 30 C48 26, 40 23, 32 22 Z" fill="#15803d" />
+            <rect x="29" y="20" width="6" height="12" rx="2" fill="#92400e" />
+            <text x="11" y="45" font-family="Inter, sans-serif" font-weight="900" font-size="18" fill="#ca8a04">A</text>
+            <text x="33" y="45" font-family="Inter, sans-serif" font-weight="900" font-size="18" fill="#14532d">H</text>
+            <path d="M12 43 Q32 35 52 38" fill="none" stroke="#eab308" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M52 38 C55 43, 55 48, 52 50 C49 48, 49 43, 52 38 Z" fill="#facc15" stroke="#a16207" stroke-width="1" />
+          </svg>
+        </div>
+
+        <div class="min-w-0">
+          <div class="text-[11px] font-medium text-gray-500 truncate">Selamat Malam,</div>
+          <h1 class="text-sm font-extrabold text-gray-900 truncate">Lilik Kurniawan</h1>
+          <div class="flex items-center gap-1.5 text-[11px] text-gray-500 truncate">
+            <span class="inline-block w-2 h-2 rounded-full bg-daun-600 shrink-0"></span>
+            <span class="truncate">Online • Baung, Kab. Seruyan, Kalimantan Tengah</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button
+          type="button"
+          data-action="open-sub"
+          data-sub="edit-laba-rugi"
+          title="Edit Laba Rugi & Harga TBS"
+          class="px-2.5 py-2 rounded-xl bg-daun-50 hover:bg-daun-100 border border-daun-200 text-daun-800 text-[11px] font-extrabold active:scale-95 transition flex items-center gap-1"
+        >
+          <span>✏️</span>
+          <span>Laba Rugi</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: BERANDA                                                        -->
+    <!-- ===================================================================== -->
+    <main id="view-beranda" class="space-y-3.5">
+      <!-- Kartu Identitas Kebun -->
+      <section class="emerald-hero text-white rounded-3xl p-4 shadow-float">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/15 text-[10px] font-bold tracking-wide uppercase">
+              ADEEVA HANNA PALM OIL • WEB MANDIRI
+            </span>
+            <h2 class="text-base font-extrabold mt-1.5 leading-snug">
+              Rekap Kebun Sawit — <span id="heroLuasRingkas">3 Blok • 3,75 Ha</span>
+            </h2>
+            <p class="text-xs text-daun-100 mt-0.5">
+              Lilik Kurniawan • Baung, Kabupaten Seruyan, Kalimantan Tengah
+            </p>
+          </div>
+          <button
+            type="button"
+            data-action="switch-tab"
+            data-tab="profil"
+            class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-[11px] font-bold shrink-0 active:scale-95 transition"
+          >
+            3 Blok ↗
+          </button>
+        </div>
+      </section>
+
+      <!-- Baris 2 Kartu: Harga TBS & Cuaca Hari Ini -->
+      <section class="grid grid-cols-2 gap-3">
+        <!-- Kartu Harga TBS -->
+        <div class="bg-white rounded-2xl p-3.5 border border-krem-200 shadow-card flex flex-col justify-between">
+          <div class="flex items-center justify-between gap-1">
+            <span class="w-8 h-8 rounded-full bg-emas-100 text-emas-800 flex items-center justify-center text-sm font-extrabold">
+              💵
+            </span>
+            <button
+              type="button"
+              data-action="open-sub"
+              data-sub="edit-laba-rugi"
+              class="text-[11px] font-bold text-daun-700 hover:underline"
+            >
+              Ubah
+            </button>
+          </div>
+          <div class="mt-2.5">
+            <div class="text-xs font-bold text-gray-800">Harga TBS</div>
+            <div class="text-[11px] text-gray-500" id="tbsTanggalLabel">Terakhir dijual 5 Des</div>
+            <div class="text-lg font-black text-gray-900 mt-1" id="hargaTbsDisplay">
+              Rp 2.900<span class="text-xs font-semibold text-gray-500">/kg</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kartu Cuaca Hari Ini -->
+        <button
+          type="button"
+          data-action="refresh-cuaca"
+          class="rounded-2xl p-3.5 bg-gradient-to-br from-sky-700 to-blue-900 text-white shadow-card text-left flex flex-col justify-between active:scale-[0.99] transition"
+        >
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-extrabold tracking-wider uppercase text-sky-200">
+              CUACA HARI INI
+            </span>
+            <span class="text-base">🌧️</span>
+          </div>
+          <div class="mt-1">
+            <div class="text-[11px] text-sky-100 truncate">📍 Baung, Seruyan</div>
+            <div class="text-2xl font-black mt-0.5" id="cuacaSuhuDisplay">25°</div>
+            <div class="text-xs font-bold text-white" id="cuacaKondisiDisplay">Berkabut</div>
+            <div class="text-[10px] text-sky-200 mt-0.5">Ketuk untuk perbarui</div>
+          </div>
+        </button>
+      </section>
+
+      <!-- Kartu Ringkasan Laba Rugi -->
+      <section class="rounded-3xl bg-gradient-to-br from-daun-600 via-daun-700 to-daun-900 text-white p-4 shadow-float">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-8 h-8 rounded-xl bg-white/15 flex items-center justify-center text-sm">👛</span>
+            <div>
+              <div class="text-xs font-extrabold">Ringkasan Laba Rugi</div>
+              <div class="text-[11px] text-daun-100" id="periodeLabelDisplay">Net Profit (1–5 Desember 2026)</div>
+            </div>
+          </div>
+          <button
+            type="button"
+            data-action="open-sub"
+            data-sub="edit-laba-rugi"
+            class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-[11px] font-extrabold active:scale-95 transition"
+          >
+            Edit Laba Rugi
+          </button>
+        </div>
+
+        <div class="text-2xl sm:text-3xl font-black tracking-tight mt-3" id="netProfitDisplay">
+          Rp 1.490.000
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 mt-3 pt-3 border-t border-white/15 text-[11px]">
+          <div class="bg-white/10 rounded-xl p-2">
+            <div class="text-daun-100">Slip Timbang</div>
+            <div class="font-extrabold text-white text-xs mt-0.5" id="slipTimbangHero">Rp 1.740.000</div>
+          </div>
+          <div class="bg-white/10 rounded-xl p-2">
+            <div class="text-daun-100">Biaya Operasional</div>
+            <div class="font-extrabold text-white text-xs mt-0.5" id="biayaOpsHero">Rp 250.000</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Kartu Ringkasan Produksi -->
+      <section class="bg-white rounded-3xl p-4 border border-krem-200 shadow-card space-y-3.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-8 h-8 rounded-xl bg-daun-100 text-daun-800 flex items-center justify-center text-sm font-extrabold">📈</span>
+            <div>
+              <h3 class="text-sm font-extrabold text-gray-900">Ringkasan Produksi</h3>
+              <p class="text-[11px] text-gray-500">1–5 Desember 2026</p>
+            </div>
+          </div>
+          <button
+            type="button"
+            data-action="open-sub"
+            data-sub="detail-produksi"
+            class="px-3 py-1.5 rounded-full bg-daun-50 hover:bg-daun-100 text-daun-800 text-xs font-extrabold active:scale-95 transition"
+          >
+            Detail &gt;
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="rounded-2xl bg-daun-50 border border-daun-200 p-3">
+            <div class="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-daun-800">
+              <span class="w-2 h-2 rounded-full bg-daun-600"></span>
+              TOTAL BERAT
+            </div>
+            <div class="text-xl font-black text-gray-900 mt-1" id="totalBeratTonDisplay">0,6 <span class="text-xs font-bold">Ton</span></div>
+            <div class="text-[11px] text-gray-600 mt-0.5" id="jumlahPanenSubDisplay">1x pencatatan panen</div>
+          </div>
+
+          <div class="rounded-2xl bg-emas-50 border border-emas-200 p-3">
+            <div class="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-emas-800">
+              <span class="w-2 h-2 rounded-full bg-emas-500"></span>
+              TOTAL JANJANG
+            </div>
+            <div class="text-xl font-black text-gray-900 mt-1" id="totalJanjangDisplay">30 <span class="text-xs font-bold">Jjg</span></div>
+            <div class="text-[11px] text-gray-600 mt-0.5">1 hari kerja panen</div>
+          </div>
+        </div>
+
+        <!-- Metrik BJR, Kg/HK, Jjg/Pokok -->
+        <div class="grid grid-cols-3 divide-x divide-gray-100 rounded-2xl border border-gray-100 bg-krem-50/70 py-2.5 text-center">
+          <div class="px-1">
+            <div class="text-xs">⚖️</div>
+            <div class="text-[10px] font-bold text-gray-500 mt-0.5">BJR</div>
+            <div class="text-sm font-black text-gray-900" id="bjrDisplay">20,0</div>
+            <div class="text-[10px] text-gray-500">kg/janjang</div>
+          </div>
+          <div class="px-1">
+            <div class="text-xs">🗓️</div>
+            <div class="text-[10px] font-bold text-gray-500 mt-0.5">Kg/HK</div>
+            <div class="text-sm font-black text-gray-900" id="kgHkDisplay">600</div>
+            <div class="text-[10px] text-gray-500">kg/hari kerja</div>
+          </div>
+          <div class="px-1">
+            <div class="text-xs">🌴</div>
+            <div class="text-[10px] font-bold text-gray-500 mt-0.5">Jjg/Pokok</div>
+            <div class="text-sm font-black text-gray-900" id="jjgPokokDisplay">0,09</div>
+            <div class="text-[10px] text-gray-500" id="totalPokokSubDisplay">320 pohon TM</div>
+          </div>
+        </div>
+
+        <!-- Grafik Batang Tren Produksi 2026 -->
+        <div class="pt-1 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-extrabold text-gray-900">TREN PRODUKSI 2026</div>
+              <div class="text-[11px] text-gray-500">Januari — Desember • Ton TBS</div>
+            </div>
+            <span class="px-2.5 py-1 rounded-xl bg-daun-50 text-daun-800 text-xs font-extrabold" id="trenTahunanBadge">
+              0,6 ton/tahun
+            </span>
+          </div>
+          <div id="trenChartContainer" class="h-28 rounded-2xl bg-krem-50 border border-krem-200 px-2 pt-3 pb-1 flex items-end justify-between gap-1"></div>
+          <div class="grid grid-cols-3 gap-2 pt-1 text-center text-[11px]">
+            <div class="rounded-xl bg-krem-50 p-2 border border-krem-200/70">
+              <div class="font-bold text-gray-900" id="trenTertinggiLabel">Des</div>
+              <div class="text-[10px] text-gray-500">Tertinggi (<span id="trenTertinggiNilai">0,6 t</span>)</div>
+            </div>
+            <div class="rounded-xl bg-krem-50 p-2 border border-krem-200/70">
+              <div class="font-bold text-gray-900" id="trenRataLabel">0,6</div>
+              <div class="text-[10px] text-gray-500">Rata-rata ton/bln aktif</div>
+            </div>
+            <div class="rounded-xl bg-krem-50 p-2 border border-krem-200/70">
+              <div class="font-bold text-gray-900" id="trenBulanAktifLabel">1</div>
+              <div class="text-[10px] text-gray-500">Bulan Panen (dari 12 bln)</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Laporan Bulan Ini -->
+      <section class="space-y-2.5">
+        <div class="flex items-center justify-between px-1">
+          <h3 class="text-sm font-extrabold text-gray-900">Laporan Bulan Ini</h3>
+          <span class="text-xs font-bold text-daun-700">1–5 Desember 2026</span>
+        </div>
+
+        <button
+          type="button"
+          data-action="open-form"
+          data-form="panen"
+          class="w-full bg-white rounded-2xl p-3.5 border border-krem-200 shadow-card text-left active:scale-[0.99] transition space-y-2"
+        >
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="w-10 h-10 rounded-full bg-daun-100 flex items-center justify-center text-lg">🌴</span>
+              <div>
+                <div class="text-xs font-semibold text-gray-500">Hasil Panen</div>
+                <div class="text-base font-black text-daun-700" id="lapPanenTonDisplay">0,6 Ton</div>
+              </div>
+            </div>
+            <span class="text-gray-400 font-bold text-lg">&rsaquo;</span>
+          </div>
+          <div class="pt-2 border-t border-gray-100 space-y-1 text-xs">
+            <div class="flex justify-between"><span class="text-gray-500">Total Janjang</span><span class="font-bold text-gray-900" id="lapTotalJjgDisplay">30 Jjg</span></div>
+            <div class="flex justify-between"><span class="text-gray-500">Jumlah Panen</span><span class="font-bold text-gray-900" id="lapJumlahPanenDisplay">1x</span></div>
+            <div class="flex justify-between"><span class="text-gray-500">BJR</span><span class="font-bold text-gray-900" id="lapBjrDisplay">20,0 kg</span></div>
+          </div>
+        </button>
+
+        <button
+          type="button"
+          data-action="open-form"
+          data-form="pupuk"
+          class="w-full bg-white rounded-2xl p-3.5 border border-krem-200 shadow-card text-left active:scale-[0.99] transition space-y-2"
+        >
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="w-10 h-10 rounded-full bg-emas-100 flex items-center justify-center text-lg">🧪</span>
+              <div>
+                <div class="text-xs font-semibold text-gray-500">Pemupukan</div>
+                <div class="text-base font-black text-emas-700" id="lapPupukBiayaDisplay">Rp 0</div>
+              </div>
+            </div>
+            <span class="text-gray-400 font-bold text-lg">&rsaquo;</span>
+          </div>
+          <div class="pt-2 border-t border-gray-100 text-xs flex justify-between">
+            <span class="text-gray-500">Jumlah Aplikasi</span>
+            <span class="font-bold text-gray-900" id="lapPupukCountDisplay">0x</span>
+          </div>
+        </button>
+
+        <button
+          type="button"
+          data-action="open-form"
+          data-form="rawat"
+          class="w-full bg-white rounded-2xl p-3.5 border border-krem-200 shadow-card text-left active:scale-[0.99] transition space-y-2"
+        >
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="w-10 h-10 rounded-full bg-sky-100 flex items-center justify-center text-lg">🚿</span>
+              <div>
+                <div class="text-xs font-semibold text-gray-500">Perawatan</div>
+                <div class="text-base font-black text-blue-700" id="lapRawatBiayaDisplay">Rp 0</div>
+              </div>
+            </div>
+            <span class="text-gray-400 font-bold text-lg">&rsaquo;</span>
+          </div>
+          <div class="pt-2 border-t border-gray-100 text-xs flex justify-between">
+            <span class="text-gray-500">Jumlah Aktivitas</span>
+            <span class="font-bold text-gray-900" id="lapRawatCountDisplay">0x</span>
+          </div>
+        </button>
+
+        <button
+          type="button"
+          data-action="open-form"
+          data-form="biaya"
+          class="w-full bg-white rounded-2xl p-3.5 border border-krem-200 shadow-card text-left active:scale-[0.99] transition space-y-2"
+        >
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="w-10 h-10 rounded-full bg-rose-100 flex items-center justify-center text-lg">📋</span>
+              <div>
+                <div class="text-xs font-semibold text-gray-500">Biaya Operasional</div>
+                <div class="text-base font-black text-rose-600" id="lapBiayaOpsDisplay">Rp 250.000</div>
+              </div>
+            </div>
+            <span class="text-gray-400 font-bold text-lg">&rsaquo;</span>
+          </div>
+          <div class="pt-2 border-t border-gray-100 text-xs flex justify-between">
+            <span class="text-gray-500">Upah</span>
+            <span class="font-bold text-gray-900" id="lapUpahDisplay">Rp 250.000</span>
+          </div>
+        </button>
+
+        <button
+          type="button"
+          data-action="open-form"
+          data-form="timbang"
+          class="w-full bg-white rounded-2xl p-3.5 border border-krem-200 shadow-card text-left active:scale-[0.99] transition space-y-2"
+        >
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center text-lg">🚛</span>
+              <div>
+                <div class="text-xs font-semibold text-gray-500">Slip Timbang</div>
+                <div class="text-base font-black text-purple-700" id="lapSlipTimbangDisplay">Rp 1.740.000</div>
+              </div>
+            </div>
+            <span class="text-gray-400 font-bold text-lg">&rsaquo;</span>
+          </div>
+          <div class="pt-2 border-t border-gray-100 space-y-1 text-xs">
+            <div class="flex justify-between"><span class="text-gray-500">Total Netto</span><span class="font-bold text-gray-900" id="lapSlipNettoDisplay">0.6 Ton</span></div>
+            <div class="flex justify-between"><span class="text-gray-500">Jumlah Slip</span><span class="font-bold text-gray-900" id="lapSlipCountDisplay">1x</span></div>
+          </div>
+        </button>
+      </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: CATAT                                                          -->
+    <!-- ===================================================================== -->
+    <section id="view-catat" class="hidden space-y-3.5">
+      <div class="bg-white rounded-2xl p-3.5 border border-krem-200 shadow-card flex items-center justify-between">
+        <div>
+          <div class="text-xs text-gray-500">Selamat Malam, Lilik Kurniawan</div>
+          <h2 class="text-base font-extrabold text-gray-900">Pencatatan Aktivitas</h2>
+        </div>
+        <span class="px-2.5 py-1 rounded-full bg-daun-50 text-daun-800 text-[11px] font-bold">
+          5 Des 2026
+        </span>
+      </div>
+
+      <div class="rounded-2xl bg-sky-50 border border-sky-200 p-3 text-xs text-sky-900 flex items-start gap-2">
+        <span class="font-extrabold">ℹ️</span>
+        <span>Pastikan data yang Anda masukkan sesuai dengan kondisi lapangan di Baung, Kabupaten Seruyan hari ini.</span>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <button
+          type="button"
+          data-action="open-form"
+          data-form="absensi"
+          class="bg-white rounded-2xl p-4 border border-krem-200 shadow-card text-center flex flex-col items-center justify-center active:scale-95 transition"
+        >
+          <span class="w-12 h-12 rounded-full bg-daun-100 text-daun-800 flex items-center justify-center text-xl">✅</span>
+          <div class="text-xs font-extrabold text-gray-900 mt-2.5">Absensi Pekerja</div>
+          <div class="text-[11px] text-gray-500 mt-1 leading-snug">Hadir, sakit, izin, atau alpha</div>
+        </button>
+
+        <button
+          type="button"
+          data-action="open-form"
+          data-form="panen"
+          class="bg-white rounded-2xl p-4 border border-krem-200 shadow-card text-center flex flex-col items-center justify-center active:scale-95 transition"
+        >
+          <span class="w-12 h-12 rounded-full bg-daun-100 text-daun-800 flex items-center justify-center text-xl">🌴</span>
+          <div class="text-xs font-extrabold text-gray-900 mt-2.5">Catat Hasil Panen</div>
+          <div class="text-[11px] text-gray-500 mt-1 leading-snug">Input tonase &amp; jumlah janjang</div>
+        </button>
+
+        <button
+          type="button"
+          data-action="open-form"
+          data-form="pupuk"
+          class="bg-white rounded-2xl p-4 border border-krem-200 shadow-card text-center flex flex-col items-center justify-center active:scale-95 transition"
+        >
+          <span class="w-12 h-12 rounded-full bg-emas-100 text-emas-800 flex items-center justify-center text-xl">🧪</span>
+          <div class="text-xs font-extrabold text-gray-900 mt-2.5">Catat Pemupukan</div>
+          <div class="text-[11px] text-gray-500 mt-1 leading-snug">Jenis pupuk &amp; dosis aplikasi</div>
+        </button>
+
+        <button
+          type="button"
+          data-action="open-form"
+          data-form="rawat"
+          class="bg-white rounded-2xl p-4 border border-krem-200 shadow-card text-center flex flex-col items-center justify-center active:scale-95 transition"
+        >
+          <span class="w-12 h-12 rounded-full bg-sky-100 text-sky-800 flex items-center justify-center text-xl">🚿</span>
+          <div class="text-xs font-extrabold text-gray-900 mt-2.5">Catat Perawatan</div>
+          <div class="text-[11px] text-gray-500 mt-1 leading-snug">Penyemprotan (Semprot), gawangan, OPT &amp; pruning</div>
+        </button>
+
+        <button
+          type="button"
+          data-action="open-form"
+          data-form="biaya"
+          class="bg-white rounded-2xl p-4 border border-krem-200 shadow-card text-center flex flex-col items-center justify-center active:scale-95 transition"
+        >
+          <span class="w-12 h-12 rounded-full bg-rose-100 text-rose-800 flex items-center justify-center text-xl">📋</span>
+          <div class="text-xs font-extrabold text-gray-900 mt-2.5">Catat Biaya Ops</div>
+          <div class="text-[11px] text-gray-500 mt-1 leading-snug">Upah, Transport, Alat, &amp; Lain-lain</div>
+        </button>
+
+        <button
+          type="button"
+          data-action="open-form"
+          data-form="timbang"
+          class="bg-white rounded-2xl p-4 border border-krem-200 shadow-card text-center flex flex-col items-center justify-center active:scale-95 transition"
+        >
+          <span class="w-12 h-12 rounded-full bg-purple-100 text-purple-800 flex items-center justify-center text-xl">🚛</span>
+          <div class="text-xs font-extrabold text-gray-900 mt-2.5">Slip Timbang</div>
+          <div class="text-[11px] text-gray-500 mt-1 leading-snug">Input data timbangan pabrik</div>
+        </button>
+      </div>
+
+      <!-- Riwayat Pencatatan -->
+      <div class="space-y-2.5 pt-1">
+        <div class="flex items-center justify-between px-1">
+          <h3 class="text-sm font-extrabold text-gray-900">Riwayat Pencatatan</h3>
+          <button
+            type="button"
+            data-action="open-sub"
+            data-sub="riwayat-lengkap"
+            class="text-xs font-bold text-daun-700 hover:underline"
+          >
+            Lihat Semua
+          </button>
+        </div>
+        <div id="riwayatListContainer" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: PROFIL & DATA LUASAN KEBUN (LUMIN)                             -->
+    <!-- ===================================================================== -->
+    <section id="view-profil" class="hidden space-y-3.5">
+      <div class="bg-white rounded-3xl p-4 border border-krem-200 shadow-card text-center space-y-1.5">
+        <div class="w-16 h-16 rounded-full gold-pill mx-auto flex items-center justify-center text-2xl font-black text-daun-950 shadow-xs">
+          LK
+        </div>
+        <h2 class="text-base font-extrabold text-gray-900">Lilik Kurniawan</h2>
+        <p class="text-xs text-gray-500">Pemilik Kebun • ADEEVA HANNA PALM OIL</p>
+        <p class="text-[11px] text-daun-800 font-semibold">Baung, Kabupaten Seruyan, Kalimantan Tengah</p>
+      </div>
+
+      <div class="text-xs font-extrabold uppercase tracking-wider text-gray-500 px-1">
+        MANAJEMEN KEBUN &amp; DATA LUASAN (LUMIN)
+      </div>
+
+      <div class="space-y-2">
+        <button
+          type="button"
+          data-action="open-sub"
+          data-sub="info-kebun"
+          class="w-full bg-white rounded-2xl p-3.5 border border-krem-200 shadow-card flex items-center justify-between text-left active:scale-[0.99] transition"
+        >
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-daun-100 text-daun-800 flex items-center justify-center text-lg">🌳</span>
+            <div>
+              <div class="text-xs font-extrabold text-gray-900">Informasi Kebun &amp; Data Luasan (LUMIN)</div>
+              <div class="text-[11px] text-gray-500" id="profilInfoKebunSub">Edit 3 blok, luas Ha, pokok, bibit, &amp; tanggal tanam</div>
+            </div>
+          </div>
+          <span class="text-gray-400 font-bold text-lg">&rsaquo;</span>
+        </button>
+
+        <button
+          type="button"
+          data-action="open-sub"
+          data-sub="kalender-jadwal"
+          class="w-full bg-white rounded-2xl p-3.5 border border-krem-200 shadow-card flex items-center justify-between text-left active:scale-[0.99] transition"
+        >
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-daun-50 text-daun-800 flex items-center justify-center text-lg">📅</span>
+            <div>
+              <div class="text-xs font-extrabold text-gray-900">Kalender Jadwal</div>
+              <div class="text-[11px] text-gray-500">Rotasi panen, pemupukan, &amp; penyemprotan kebun</div>
+            </div>
+          </div>
+          <span class="text-gray-400 font-bold text-lg">&rsaquo;</span>
+        </button>
+
+        <button
+          type="button"
+          data-action="open-sub"
+          data-sub="target-produksi"
+          class="w-full bg-white rounded-2xl p-3.5 border border-krem-200 shadow-card flex items-center justify-between text-left active:scale-[0.99] transition"
+        >
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-daun-50 text-daun-800 flex items-center justify-center text-lg">🎯</span>
+            <div>
+              <div class="text-xs font-extrabold text-gray-900">Target Produksi</div>
+              <div class="text-[11px] text-gray-500">Target &amp; capaian produksi per blok</div>
+            </div>
+          </div>
+          <span class="text-gray-400 font-bold text-lg">&rsaquo;</span>
+        </button>
+
+        <button
+          type="button"
+          data-action="open-sub"
+          data-sub="tenaga-kerja"
+          class="w-full bg-white rounded-2xl p-3.5 border border-krem-200 shadow-card flex items-center justify-between text-left active:scale-[0.99] transition"
+        >
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-daun-50 text-daun-800 flex items-center justify-center text-lg">👥</span>
+            <div>
+              <div class="text-xs font-extrabold text-gray-900">Daftar Tenaga Kerja</div>
+              <div class="text-[11px] text-gray-500" id="profilTenagaSub">0 Pemanen &amp; Perawat</div>
+            </div>
+          </div>
+          <span class="text-gray-400 font-bold text-lg">&rsaquo;</span>
+        </button>
+
+        <button
+          type="button"
+          data-action="open-sub"
+          data-sub="kehadiran-pekerja"
+          class="w-full bg-white rounded-2xl p-3.5 border border-krem-200 shadow-card flex items-center justify-between text-left active:scale-[0.99] transition"
+        >
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-daun-50 text-daun-800 flex items-center justify-center text-lg">🗓️</span>
+            <div>
+              <div class="text-xs font-extrabold text-gray-900">Kehadiran Pekerja</div>
+              <div class="text-[11px] text-gray-500">Rekap hadir, sakit, izin, &amp; alpha</div>
+            </div>
+          </div>
+          <span class="text-gray-400 font-bold text-lg">&rsaquo;</span>
+        </button>
+
+        <button
+          type="button"
+          data-action="open-sub"
+          data-sub="peta-tracking"
+          class="w-full bg-white rounded-2xl p-3.5 border border-krem-200 shadow-card flex items-center justify-between text-left active:scale-[0.99] transition"
+        >
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-daun-50 text-daun-800 flex items-center justify-center text-lg">📍</span>
+            <div>
+              <div class="text-xs font-extrabold text-gray-900">Peta Tracking Pekerjaan</div>
+              <div class="text-[11px] text-gray-500">Koordinat &amp; blok areal statement Baung, Seruyan</div>
+            </div>
+          </div>
+          <span class="text-gray-400 font-bold text-lg">&rsaquo;</span>
+        </button>
+
+        <button
+          type="button"
+          data-action="open-sub"
+          data-sub="produktivitas-pekerja"
+          class="w-full bg-white rounded-2xl p-3.5 border border-krem-200 shadow-card flex items-center justify-between text-left active:scale-[0.99] transition"
+        >
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-daun-50 text-daun-800 flex items-center justify-center text-lg">📊</span>
+            <div>
+              <div class="text-xs font-extrabold text-gray-900">Produktivitas Pekerja</div>
+              <div class="text-[11px] text-gray-500">Ranking &amp; statistik panen</div>
+            </div>
+          </div>
+          <span class="text-gray-400 font-bold text-lg">&rsaquo;</span>
+        </button>
+
+        <button
+          type="button"
+          data-action="open-sub"
+          data-sub="rekomendasi-pupuk"
+          class="w-full bg-white rounded-2xl p-3.5 border border-krem-200 shadow-card flex items-center justify-between text-left active:scale-[0.99] transition"
+        >
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-emas-50 text-emas-800 flex items-center justify-center text-lg">🧪</span>
+            <div>
+              <div class="text-xs font-extrabold text-gray-900">Rekomendasi Pupuk</div>
+              <div class="text-[11px] text-gray-500">Jadwal &amp; dosis pemupukan optimal (750 gr/Pkk)</div>
+            </div>
+          </div>
+          <span class="text-gray-400 font-bold text-lg">&rsaquo;</span>
+        </button>
+
+        <button
+          type="button"
+          data-action="open-sub"
+          data-sub="laporan-bulanan"
+          class="w-full bg-white rounded-2xl p-3.5 border border-krem-200 shadow-card flex items-center justify-between text-left active:scale-[0.99] transition"
+        >
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-daun-50 text-daun-800 flex items-center justify-center text-lg">📑</span>
+            <div>
+              <div class="text-xs font-extrabold text-gray-900">Laporan Bulanan</div>
+              <div class="text-[11px] text-gray-500">Cetak / salin ringkasan panen, pupuk, biaya ops, &amp; laba rugi</div>
+            </div>
+          </div>
+          <span class="text-gray-400 font-bold text-lg">&rsaquo;</span>
+        </button>
+      </div>
+
+      <!-- Panduan Simpan File & Cadangan Memori Browser (localStorage) -->
+      <div class="bg-white rounded-3xl p-4 border border-krem-200 shadow-card space-y-2.5 text-xs">
+        <div class="font-extrabold text-gray-900">💾 Simpan File Mandiri &amp; Cadangan Data Browser</div>
+        <p class="text-[11px] text-gray-600 leading-relaxed">
+          Simpan berkas ini sebagai <strong>adeeva-hanna-palm-oil-web.html</strong> di HP Anda, lalu buka langsung di browser <strong>Chrome</strong>. Semua perubahan otomatis tersimpan di memori browser (<strong>localStorage</strong>) di perangkat ini.
+        </p>
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button
+            type="button"
+            data-action="unduh-rekap"
+            class="py-2 px-3 rounded-xl bg-daun-700 text-white font-extrabold text-[11px]"
+          >
+            ⬇️ Unduh Rekap (.txt)
+          </button>
+          <button
+            type="button"
+            data-action="cadangkan-json"
+            class="py-2 px-3 rounded-xl bg-emas-100 border border-emas-300 text-emas-800 font-extrabold text-[11px]"
+          >
+            📦 Cadangkan JSON (.json)
+          </button>
+        </div>
+        <button
+          type="button"
+          data-action="open-sub"
+          data-sub="pulihkan-json"
+          class="w-full py-2 px-3 rounded-xl bg-krem-100 hover:bg-krem-200 text-gray-800 font-extrabold text-[11px]"
+        >
+          ♻️ Pulihkan Cadangan JSON
+        </button>
+        <button
+          type="button"
+          data-action="reset-data"
+          class="w-full py-2.5 px-3 rounded-xl border border-rose-200 bg-rose-50/60 text-rose-700 font-extrabold text-[11px]"
+        >
+          🔄 Reset Data Awal (1–5 Desember 2026)
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- BOTTOM NAVIGATION BAR (3 TAB: BERANDA, CATAT, PROFIL)               -->
+    <!-- ===================================================================== -->
+    <nav class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-krem-200 shadow-lg">
+      <div class="max-w-md mx-auto grid grid-cols-3 py-1.5 px-2">
+        <button
+          type="button"
+          id="nav-beranda"
+          data-action="switch-tab"
+          data-tab="beranda"
+          class="flex flex-col items-center justify-center py-1 rounded-xl text-daun-700 font-extrabold text-xs transition"
+        >
+          <span class="text-lg leading-none">🏠</span>
+          <span class="mt-1">Beranda</span>
+        </button>
+
+        <button
+          type="button"
+          id="nav-catat"
+          data-action="switch-tab"
+          data-tab="catat"
+          class="flex flex-col items-center justify-center py-1 rounded-xl text-gray-500 font-semibold text-xs transition"
+        >
+          <span class="w-7 h-7 rounded-full bg-daun-600 text-white flex items-center justify-center text-sm font-black shadow-xs">+</span>
+          <span class="mt-0.5">Catat</span>
+        </button>
+
+        <button
+          type="button"
+          id="nav-profil"
+          data-action="switch-tab"
+          data-tab="profil"
+          class="flex flex-col items-center justify-center py-1 rounded-xl text-gray-500 font-semibold text-xs transition"
+        >
+          <span class="text-lg leading-none">👤</span>
+          <span class="mt-1">Profil</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL FORM PENCATATAN AKTIVITAS                                      -->
+    <!-- ===================================================================== -->
+    <div id="formModalOverlay" class="hidden fixed inset-0 z-40 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="bg-krem-50 w-full max-w-md max-h-[90vh] rounded-t-3xl sm:rounded-3xl shadow-2xl border border-krem-200 flex flex-col overflow-hidden">
+        <div class="bg-white px-4 py-3.5 border-b border-krem-200 flex items-center justify-between shrink-0">
+          <div class="flex items-center gap-2">
+            <button type="button" id="closeFormModalBtn" class="w-8 h-8 rounded-xl bg-krem-100 hover:bg-krem-200 flex items-center justify-center font-bold text-gray-800">
+              &larr;
+            </button>
+            <h3 id="formModalTitle" class="text-sm font-extrabold text-gray-900">Catat Aktivitas</h3>
+          </div>
+          <span class="text-[11px] font-bold text-daun-700 bg-daun-50 px-2.5 py-1 rounded-full">2026-12-05</span>
+        </div>
+
+        <form id="activityForm" class="p-4 overflow-y-auto space-y-3.5 text-xs">
+          <!-- 1. ABSENSI PEKERJA -->
+          <div id="section-absensi" class="hidden space-y-3">
+            <div class="bg-white rounded-2xl p-3.5 border border-krem-200 space-y-2.5">
+              <div>
+                <label class="block font-bold text-gray-700 mb-1">Nama Pekerja</label>
+                <input type="text" id="absenNama" placeholder="Contoh: Hendra (Pemanen)" class="w-full rounded-xl border border-gray-200 bg-krem-50 px-3 py-2 font-semibold" />
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block font-bold text-gray-700 mb-1">Status Kehadiran</label>
+                  <select id="absenStatus" class="w-full rounded-xl border border-gray-200 bg-krem-50 px-3 py-2 font-semibold">
+                    <option value="Hadir">Hadir</option>
+                    <option value="Sakit">Sakit</option>
+                    <option value="Izin">Izin</option>
+                    <option value="Alpha">Alpha</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block font-bold text-gray-700 mb-1">Tanggal</label>
+                  <input type="date" id="absenTanggal" value="2026-12-05" class="w-full rounded-xl border border-gray-200 bg-krem-50 px-3 py-2 font-semibold" />
+                </div>
+              </div>
+              <div>
+                <label class="block font-bold text-gray-700 mb-1">Blok / Kegiatan</label>
+                <select id="absenBlokKegiatan" class="w-full rounded-xl border border-gray-200 bg-krem-50 px-3 py-2 font-semibold">
+                  <option value="Blok 01 — Panen TBS">Blok 01 — Panen TBS</option>
+                  <option value="Blok 02 — Penyemprotan / Semprot">Blok 02 — Penyemprotan / Semprot</option>
+                  <option value="Blok 03 — Pemupukan & Perawatan">Blok 03 — Pemupukan &amp; Perawatan</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-bold text-gray-700 mb-1">Catatan</label>
+                <input type="text" id="absenCatatan" placeholder="Contoh: Masuk penuh di Baung, Seruyan" class="w-full rounded-xl border border-gray-200 bg-krem-50 px-3 py-2" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. CATAT HASIL PANEN -->
+          <div id="section-panen" class="hidden space-y-3">
+            <div class="rounded-2xl bg-daun-50 border border-daun-200 p-2.5 text-[11px] text-daun-900">
+              Estimasi berat otomatis dihitung dari Total Janjang dikali BJR <strong>20 kg/janjang</strong>.
+            </div>
+
+            <div class="bg-white rounded-2xl p-3.5 border border-krem-200 space-y-2.5">
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block font-bold text-gray-700 mb-1">Tanggal Panen</label>
+                  <input type="date" id="panenTanggal" value="2026-12-05" class="w-full rounded-xl border border-gray-200 bg-krem-50 px-3 py-2 font-semibold" />
+                </div>
+                <div>
+                  <label class="block font-bold text-gray-700 mb-1">Blok Lahan</label>
+                  <select id="panenBlok" class="w-full rounded-xl border border-gray-200 bg-krem-50 px-3 py-2 font-semibold">
+                    <option value="">Pilih Blok...</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block font-bold text-gray-700 mb-1">Tenaga Panen</label>
+                  <input type="text" id="panenTenaga" placeholder="Contoh: Tim Panen 1 (Lilik)" class="w-full rounded-xl border border-gray-200 bg-krem-50 px-3 py-2" />
+                </div>
+                <div>
+                  <label class="block font-bold text-gray-700 mb-1">Ancak / TPH</label>
+                  <input type="text" id="panenAncak" placeholder="Cth: Ancak 1-5 / TPH-12" class="w-full rounded-xl border border-gray-200 bg-krem-50 px-3 py-2" />
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-3.5 border border-krem-200 space-y-2">
+              <div class="font-extrabold text-gray-900">📍 Koordinat GPS / Ketik Manual</div>
+              <input type="text" id="panenGpsManual" placeholder="Contoh: -1.84250, 112.23810 (Baung, Seruyan)" class="w-full rounded-xl border border-gray-200 bg-krem-50 px-3 py-2" />
+              <button type="button" data-action="ambil-gps" data-gps-target="panenGpsManual" class="w-full py-2 rounded-xl border border-daun-300 bg-daun-50 text-daun-800 font-extrabold">
+                🎯 Ambil Koordinat GPS Otomatis
+              </button>
+            </div>
+
+            <div class="bg-white rounded-2xl p-3.5 border border-krem-200 space-y-2.5">
+              <div class="font-extrabold text-gray-900 text-[11px] uppercase tracking-wider">Kualitas Buah</div>
+              <div class="grid grid-cols-3 gap-2 text-center">
+                <div class="rounded-xl border border-daun-200 p-2 bg-daun-50/40">
+                  <div class="text-[11px] font-bold text-gray-700">Buah Masak</div>
+                  <div id="valBuahMasak" class="text-base font-black text-daun-700 my-1">0</div>
+                  <div class="flex justify-center gap-1.5">
+                    <button type="button" data-action="step-buah" data-buah="buahMasak" data-delta="-1" class="w-7 h-7 rounded-lg bg-white border font-black">-</button>
+                    <button type="button" data-action="step-buah" data-buah="buahMasak" data-delta="1" class="w-7 h-7 rounded-lg bg-white border font-black">+</button>
+                  </div>
+                </div>
+
+                <div class="rounded-xl border border-emas-200 p-2 bg-emas-50/40">
+                  <div class="text-[11px] font-bold text-gray-700">Buah Mentah</div>
+                  <div id="valBuahMentah" class="text-base font-black text-emas-700 my-1">0</div>
+                  <div class="flex justify-center gap-1.5">
+                    <button type="button" data-action="step-buah" data-buah="buahMentah" data-delta="-1" class="w-7 h-7 rounded-lg bg-white border font-black">-</button>
+                    <button type="button" data-action="step-buah" data-buah="buahMentah" data-delta="1" class="w-7 h-7 rounded-lg bg-white border font-black">+</button>
+                  </div>
+                </div>
+
+                <div class="rounded-xl border border-rose-200 p-2 bg-rose-50/40">
+                  <div class="text-[11px] font-bold text-gray-700">Lewat Masak</div>
+                  <div id="valLewatMasak" class="text-base font-black text-rose-600 my-1">0</div>
+                  <div class="flex justify-center gap-1.5">
+                    <button type="button" data-action="step-buah" data-buah="lewatMasak" data-delta="-1" class="w-7 h-7 rounded-lg bg-white border font-black">-</button>
+                    <button type="button" data-action="step-buah" data-buah="lewatMasak" data-delta="1" class="w-7 h-7 rounded-lg bg-white border font-black">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-1">
+                <label class="block text-[11px] font-bold text-gray-600 mb-1">Atau Input Manual Jumlah Janjang (JJG)</label>
+                <input type="number" id="panenManualJjg" min="0" placeholder="Otomatis dari kualitas buah jika dikosongkan" class="w-full rounded-xl border border-gray-200 bg-krem-50 px-3 py-2" />
+              </div>
+
+              <div class="rounded-2xl bg-daun-600 text-white p-3 flex items-center justify-between">
+                <div>
+                  <div class="text-[11px] text-daun-100">Total Janjang</div>
+                  <div id="estimasiJjgDisplay" class="text-lg font-black">0 Jjg</div>
+                </div>
+                <div class="text-right">
+                  <div class="text-[11px] text-daun-100">Estimasi Berat (BJR 20 kg)</div>
+                  <div id="estimasiKgDisplay" class="text-lg font-black">0 Kg</div>
+                </div>
+              </div>
+
+              <div>
+                <label class="block font-bold text-gray-700 mb-1">Catatan / Dokumentasi</label>
+                <input type="text" id="panenCatatan" placeholder="Contoh: Foto TPH-04 & surat jalan kebun" class="w-full rounded-xl border border-gray-200 bg-krem-50 px-3 py-2" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. CATAT PEMUPUKAN -->
+          <div id="section-pupuk" class="hidden space-y-3">
+            <div class="bg-white rounded-2xl p-3.5 border border-krem-200 space-y-2.5">
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block font-bold text-gray-700 mb-1">Tanggal Pemupukan</label>
+                  <input type="date" id="pupukTanggal" value="2026-12-05" class="w-full rounded-xl border border-gray-200 bg-krem-50 px-3 py-2 font-semibold" />
+                </div>
+                <div>
+                  <label class="block font-bold text-gray-700 mb-1">Blok Lahan</label>
+                  <select id="pupukBlok" class="w-full rounded-xl border border-gray-200 bg-krem-50 px-3 py-2 font-semibold">
+                    <option value="">Pilih Blok...</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block font-bold text-gray-700 mb-1">GPS Opsional</label>
+                <div class="flex gap-2">
+                  <input type="text" id="pupukGps" placeholder="Koordinat GPS (opsional)" class="flex-1 rounded-xl border border-gray-200 bg-krem-50 px-3 py-2" />
+                  <button type="button" data-action="ambil-gps" data-gps-target="pupukGps" class="px-3 py-2 rounded-xl bg-daun-50 border border-daun-300 text-daun-800 font-bold">
+                    🎯 GPS
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-3.5 border border-krem-200 space-y-2.5">
+              <div class="font-extrabold text-gray-900 text-[11px] uppercase tracking-wider">Jenis Pupuk</div>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" data-pupuk-jenis="Urea" class="pupuk-jenis-btn py-2 px-2 rounded-xl border-2 border-daun-600 bg-daun-50 text-daun-900 font-extrabold">Urea</button>
+                <button type="button" data-pupuk-jenis="RP" class="pupuk-jenis-btn py-2 px-2 rounded-xl border border-gray-200 bg-krem-50 text-gray-800 font-bold">RP</button>
+                <button type="button" data-pupuk-jenis="MOP" class="pupuk-jenis-btn py-2 px-2 rounded-xl border border-gray-200 bg-krem-50 text-gray-800 font-bold">MOP</button>
+                <button type="button" data-pupuk-jenis="Dolomite" class="pupuk-jenis-btn py-2 px-2 rounded-xl border border-gray-200 bg-krem-50 text-gray-800 font-bold">Dolomite</button>
+                <button type="button" data-pupuk-jenis="Borax" class="pupuk-jenis-btn py-2 px-2 rounded-xl border border-gray-200 bg-krem-50 text-gray-800 font-bold">Borax</button>
+              </div>
+              <input type="hidden" id="pupukJenisTerpilih" value="Urea" />
+
+              <div class="pt-1">
+                <div class="flex items-center justify-between mb-1">
+                  <label class="font-bold text-gray-700">Dosis Per Pohon (Kg)</label>
+                  <span class="px-2 py-0.5 rounded-full bg-daun-50 text-daun-800 text-[10px] font-bold">Rekomendasi: 750 gr/Pkk</span>
+                </div>
+                <input type="number" step="0.05" id="pupukDosisKg" placeholder="0.75" class="w-full rounded-xl border border-gray-200 bg-krem-50 px-3 py-2" />
+                <div class="text-[10px] text-gray-500 mt-1" id="pupukKonversiInfo">Konversi: 1 Kg = 1.000 gr/Pkk (750 gr/Pkk = 0,75 Kg)</div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5 pt-1">
+                <div>
+                  <label class="block font-bold text-gray-700 mb-1">Total Karung Dipakai (Opsional)</label>
+                  <input type="number" id="pupukKarung" value="0" min="0" class="w-full rounded-xl border border-gray-200 bg-krem-50 px-3 py-2" />
+                </div>
+                <div>
+                  <label class="block font-bold text-gray-700 mb-1">Harga / Karung Rp (Opsional)</label>
+                  <input type="number" id="pupukHargaKarung" value="0" min="0" class="w-full rounded-xl border border-gray-200 bg-krem-50 px-3 py-2" />
+                </div>
+              </div>
+
+              <div class="rounded-xl bg-emas-50 border border-emas-200 px-3 py-2 flex items-center justify-between text-[11px]">
+                <span class="font-bold text-emas-800">Total Biaya Pupuk Otomatis:</span>
+                <span id="pupukEstimasiBiaya" class="font-black text-gray-900">Rp 0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. CATAT PERAWATAN & PENYEMPROTAN (SEMPROT) -->
+          <div id="section-rawat" class="hidden space-y-3">
+            <div class="bg-white rounded-2xl p-3.5 border border-krem-200 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="font-extrabold text-gray-900 text-[11px] uppercase tracking-wider">Jenis Perawatan</span>
+                <button type="button" data-action="open-sub" data-sub="sop-rawat" class="text-[11px] font-bold text-daun-700 hover:underline">
+                  ⓘ SOP Perawatan
+                </button>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" data-rawat-jenis="Penyemprotan (Semprot)" class="rawat-jenis-btn p-2.5 rounded-xl border-2 border-daun-600 bg-daun-50 text-left active:scale-95 transition">
+                  <div class="font-extrabold text-daun-900">🚿 Penyemprotan (Semprot)</div>
+                  <div class="text-[10px] text-daun-800 mt-0.5">Herbisida, dosis, tangki &amp; luas</div>
+                </button>
+
+                <button type="button" data-rawat-jenis="Perawatan Gawangan" class="rawat-jenis-btn p-2.5 rounded-xl border border-gray-200 bg-krem-50 text-left active:scale-95 transition">
+                  <div class="font-extrabold text-gray-900">🌱 Perawatan Gawangan</div>
+                  <div class="text-[10px] text-gray-500 mt-0.5">Pengendalian gulma &amp; jalur pikul</div>
+                </button>
+
+                <button type="button" data-rawat-jenis="Hama & Penyakit" class="rawat-jenis-btn p-2.5 rounded-xl border border-gray-200 bg-krem-50 text-left active:scale-95 transition">
+                  <div class="font-extrabold text-gray-900">🪲 Hama &amp; Penyakit</div>
+                  <div class="text-[10px] text-gray-500 mt-0.5">Pengendalian OPT kebun sawit</div>
+                </button>
+
+                <button type="button" data-rawat-jenis="Kastrasi & Pruning" class="rawat-jenis-btn p-2.5 rounded-xl border border-gray-200 bg-krem-50 text-left active:scale-95 transition">
+                  <div class="font-extrabold text-gray-900">✂️ Kastrasi &amp; Pruning</div>
+                  <div class="text-[10px] text-gray-500 mt-0.5">Penunasan &amp; susunan pelepah</div>
+                </button>
+              </div>
+              <input type="hidden" id="rawatJenisTerpilih" value="Penyemprotan (Semprot)" />
+
+              <!-- Kolom Khusus Penyemprotan (Semprot) -->
+              <div id="semprotFieldsBox" class="rounded-2xl bg-daun-50/80 border border-daun-300 p-3 space-y-2.5 mt-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-black text-daun-900 uppercase tracking-wide">
+                    Kolom Khusus Penyemprotan (Semprot)
+                  </span>
+                  <span class="px-2 py-0.5 rounded-full bg-white text-daun-800 border border-daun-200 text-[10px] font-bold">
+                    Semprot
+                  </span>
+                </div>
+
+                <div>
+                  <label class="block font-bold text-gray-800 mb-1">Jenis Herbisida / Bahan Semprot</label>
+                  <input type="text" id="semprotBahan" placeholder="Cth: Glifosat / Parakuat / Herbisida" class="w-full rounded-xl border border-daun-200 bg-white px-3 py-2" />
+                </div>
+
+                <div class="grid grid-cols-2 gap-2">
+                  <div>
+                    <label class="block font-bold text-gray-800 mb-1">Dosis / Konsentrasi Semprot</label>
+                    <input type="text" id="semprotDosis" placeholder="Cth: 100 ml / tangki" class="w-full rounded-xl border border-daun-200 bg-white px-3 py-2" />
+                  </div>
+                  <div>
+                    <label class="block font-bold text-gray-800 mb-1">Volume Larutan / Jumlah Tangki</label>
+                    <input type="text" id="semprotVolume" placeholder="Cth: 12 tangki (192 L)" class="w-full rounded-xl border border-daun-200 bg-white px-3 py-2" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2">
+                  <div>
+                    <label class="block font-bold text-gray-800 mb-1">Luas Area Semprot (Ha)</label>
+                    <input type="number" step="0.01" id="semprotLuasHa" placeholder="Cth: 1.50" class="w-full rounded-xl border border-daun-200 bg-white px-3 py-2" />
+                  </div>
+                  <div>
+                    <label class="block font-bold text-gray-800 mb-1">Alat / Nozel Semprot</label>
+                    <input type="text" id="semprotAlat" placeholder="Cth: Knapsack / Nozel Kipas" class="w-full rounded-xl border border-daun-200 bg-white px-3 py-2" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5 pt-1">
+                <div>
+                  <label class="block font-bold text-gray-700 mb-1">Blok Lahan</label>
+                  <select id="rawatBlok" class="w-full rounded-xl border border-gray-200 bg-krem-50 px-3 py-2 font-semibold">
+                    <option value="">Pilih Blok...</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block font-bold text-gray-700 mb-1">Tanggal Pengerjaan</label>
+                  <input type="date" id="rawatTanggal" value="2026-12-05" class="w-full rounded-xl border border-gray-200 bg-krem-50 px-3 py-2 font-semibold" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block font-bold text-gray-700 mb-1">Biaya Perawatan (Rp)</label>
+                  <input type="number" id="rawatBiaya" value="0" min="0" class="w-full rounded-xl border border-gray-200 bg-krem-50 px-3 py-2" />
+                </div>
+                <div>
+                  <label class="block font-bold text-gray-700 mb-1">GPS Opsional</label>
+                  <div class="flex gap-1.5">
+                    <input type="text" id="rawatGps" placeholder="Koordinat" class="w-full rounded-xl border border-gray-200 bg-krem-50 px-2.5 py-2" />
+                    <button type="button" data-action="ambil-gps" data-gps-target="rawatGps" class="px-2.5 py-2 rounded-xl bg-daun-50 border border-daun-300 text-daun-800 font-bold shrink-0">
+                      🎯
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. CATAT BIAYA OPS -->
+          <div id="section-biaya" class="hidden space-y-3">
+            <div class="bg-white rounded-2xl p-3.5 border border-krem-200 space-y-2.5">
+              <div>
+                <label class="block font-bold text-gray-700 mb-1">Nominal Biaya (Rp)</label>
+                <input type="number" id="biayaNominal" placeholder="Contoh: 250000" min="0" class="w-full rounded-xl border border-gray-200 bg-krem-50 px-3 py-2.5 text-base font-black text-daun-800" />
+              </div>
+
+              <div>
+                <label class="block font-bold text-gray-700 mb-1">Kategori Pengeluaran</label>
+                <div class="grid grid-cols-4 gap-1.5">
+                  <button type="button" data-biaya-kat="Upah" class="biaya-kat-btn py-2 px-1.5 rounded-xl border-2 border-daun-600 bg-daun-50 text-daun-900 font-extrabold text-[11px]">👥 Upah</button>
+                  <button type="button" data-biaya-kat="Transport" class="biaya-kat-btn py-2 px-1.5 rounded-xl border border-gray-200 bg-krem-50 text-gray-700 font-bold text-[11px]">🚚 Transport</button>
+                  <button type="button" data-biaya-kat="Alat" class="biaya-kat-btn py-2 px-1.5 rounded-xl border border-gray-200 bg-krem-50 text-gray-700 font-bold text-[11px]">🔧 Alat</button>
+                  <button type="button" data-biaya-kat="Lain-lain" class="biaya-kat-btn py-2 px-1.5 rounded-xl border border-gray-200 bg-krem-50 text-gray-700 font-bold text-[11px]">••• Lain-lain</button>
+                </div>
+                <input type="hidden" id="biayaKategoriTerpilih" value="Upah" />
+              </div>
+
+              <div>
+                <label class="block font-bold text-gray-700 mb-1">Tanggal Transaksi</label>
+                <input type="date" id="biayaTanggal" value="2026-12-05" class="w-full rounded-xl border border-gray-200 bg-krem-50 px-3 py-2 font-semibold" />
+              </div>
+
+              <div>
+                <label class="block font-bold text-gray-700 mb-1">Keterangan</label>
+                <textarea id="biayaKeterangan" rows="2" placeholder="Contoh: Upah panen atau solar angkutan di Baung, Seruyan" class="w-full rounded-xl border border-gray-200 bg-krem-50 px-3 py-2"></textarea>
+              </div>
+
+              <div>
+                <label class="block font-bold text-gray-700 mb-1">Catatan Bukti Transaksi</label>
+                <input type="text" id="biayaBukti" placeholder="Contoh: Nota / kuitansi #001" class="w-full rounded-xl border border-gray-200 bg-krem-50 px-3 py-2" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 6. SLIP TIMBANG -->
+          <div id="section-timbang" class="hidden space-y-3">
+            <div class="bg-white rounded-2xl p-3.5 border border-krem-200 space-y-2.5">
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block font-bold text-gray-700 mb-1">Nomor Slip</label>
+                  <input type="text" id="timbangNomor" placeholder="Cth: SLIP-051226" class="w-full rounded-xl border border-gray-200 bg-krem-50 px-3 py-2 font-semibold" />
+                </div>
+                <div>
+                  <label class="block font-bold text-gray-700 mb-1">Tanggal</label>
+                  <input type="date" id="timbangTanggal" value="2026-12-05" class="w-full rounded-xl border border-gray-200 bg-krem-50 px-3 py-2 font-semibold" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block font-bold text-gray-700 mb-1">Blok / Pabrik (PKS)</label>
+                <input type="text" id="timbangBlokPabrik" placeholder="Cth: Blok 01 — PKS Seruyan" class="w-full rounded-xl border border-gray-200 bg-krem-50 px-3 py-2 font-semibold" />
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block font-bold text-gray-700 mb-1">Berat Netto (Kg)</label>
+                  <input type="number" step="1" id="timbangNettoKg" placeholder="600" class="w-full rounded-xl border border-gray-200 bg-krem-50 px-3 py-2 font-bold" />
+                </div>
+                <div>
+                  <label class="block font-bold text-gray-700 mb-1">Harga / Kg (Rp)</label>
+                  <input type="number" id="timbangHargaKg" value="2900" class="w-full rounded-xl border border-gray-200 bg-krem-50 px-3 py-2 font-bold" />
+                </div>
+              </div>
+
+              <div class="rounded-2xl bg-purple-50 border border-purple-200 p-3 flex items-center justify-between">
+                <div>
+                  <div class="text-[11px] text-purple-800 font-bold">Berat Netto (Ton)</div>
+                  <div id="timbangTonPreview" class="text-sm font-black text-purple-950">0,00 Ton</div>
+                </div>
+                <div class="text-right">
+                  <div class="text-[11px] text-purple-800 font-bold">Total Nilai Slip (Rp)</div>
+                  <div id="timbangTotalPreview" class="text-base font-black text-purple-950">Rp 0</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full py-3 rounded-2xl bg-daun-600 hover:bg-daun-700 text-white font-extrabold text-sm shadow-float active:scale-[0.99] transition"
+          >
+            💾 Simpan &amp; Perbarui Ringkasan
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SUB-MODAL (LUMIN BLOK, LABA RUGI, LAPORAN, RIWAYAT, MENU PROFIL)     -->
+    <!-- ===================================================================== -->
+    <div id="subModalOverlay" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="bg-white w-full max-w-md max-h-[88vh] rounded-t-3xl sm:rounded-3xl shadow-2xl border border-krem-200 flex flex-col overflow-hidden">
+        <div class="px-4 py-3.5 border-b border-krem-200 flex items-center justify-between shrink-0">
+          <h3 id="subModalTitle" class="text-sm font-extrabold text-gray-900">Detail</h3>
+          <button type="button" id="closeSubModalBtn" class="w-8 h-8 rounded-xl bg-krem-100 hover:bg-krem-200 flex items-center justify-center font-bold text-gray-700">
+            ✕
+          </button>
+        </div>
+        <div id="subModalBody" class="p-4 overflow-y-auto space-y-3 text-xs text-gray-700"></div>
+      </div>
+    </div>
+
+    <!-- Toast Notifikasi -->
+    <div id="toastBox" class="hidden fixed top-4 inset-x-0 z-50 px-4 pointer-events-none">
+      <div id="toastInner" class="max-w-md mx-auto rounded-2xl px-4 py-2.5 text-xs font-extrabold text-white bg-daun-800 shadow-xl text-center"></div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'adeeva_hanna_palm_oil_web_v1';
+
+    const INITIAL_STATE = {
+      activeTab: 'beranda',
+      ownerName: 'Lilik Kurniawan',
+      kebunName: 'ADEEVA HANNA PALM OIL',
+      lokasiKebun: 'Baung, Kabupaten Seruyan, Kalimantan Tengah',
+      periodeLabel: 'Net Profit (1–5 Desember 2026)',
+      hargaTbs: 2900,
+      tbsTanggal: 'Terakhir dijual 5 Des',
+      cuacaSuhu: 25,
+      cuacaKondisi: 'Berkabut',
+      slipTimbangRp: 1740000,
+      slipTimbangNettoTon: 0.6,
+      slipTimbangCount: 1,
+      biayaOpsRp: 250000,
+      upahRp: 250000,
+      pupukBiayaRp: 0,
+      pupukCount: 0,
+      rawatBiayaRp: 0,
+      rawatCount: 0,
+      totalBeratTon: 0.6,
+      totalJanjang: 30,
+      jumlahPanenCount: 1,
+      bjrKg: 20.0,
+      kgPerHk: 600,
+      totalPokokTm: 320,
+      trenBulananTon: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.6],
+      luminBlocks: [
+        {
+          id: 'blok-1',
+          namaBlok: 'Blok 01 — Baung Utara',
+          luasHa: 1.50,
+          jumlahPokok: 320,
+          jenisBibit: 'PPKS Yangambi',
+          tanggalTanam: '12 Maret 2019',
+          koordinatCatatan: 'Baung, Seruyan • Panen 0,6 Ton (30 Jjg)'
+        },
+        {
+          id: 'blok-2',
+          namaBlok: 'Blok 02 — Baung Tengah',
+          luasHa: 1.25,
+          jumlahPokok: 320,
+          jenisBibit: 'PPKS Marihat',
+          tanggalTanam: '20 Agustus 2020',
+          koordinatCatatan: 'Siap input manual koordinat & data ke LUMIN'
+        },
+        {
+          id: 'blok-3',
+          namaBlok: 'Blok 03 — Baung Selatan',
+          luasHa: 1.00,
+          jumlahPokok: 320,
+          jenisBibit: 'DxP Sriwijaya',
+          tanggalTanam: '05 Januari 2021',
+          koordinatCatatan: 'Siap input manual koordinat & data ke LUMIN'
+        }
+      ],
+      absensiList: [],
+      riwayat: [
+        { id: 'r-1', kategori: 'Upah', nominalLabel: 'Rp 250rb', waktu: 'Hari ini, 18.52', status: 'Selesai', detail: 'Upah operasional kebun' },
+        { id: 'r-2', kategori: 'Lain-lain', nominalLabel: 'Rp 35.0jt', waktu: 'Hari ini, 18.49', status: 'Selesai', detail: 'Riwayat awal kebun' },
+        { id: 'r-3', kategori: 'Upah', nominalLabel: 'Rp 9.5jt', waktu: 'Hari ini, 18.49', status: 'Selesai', detail: 'Riwayat awal kebun' },
+        { id: 'r-4', kategori: 'Lain-lain', nominalLabel: 'Rp 10.0jt', waktu: 'Hari ini, 18.46', status: 'Selesai', detail: 'Riwayat awal kebun' },
+        { id: 'r-5', kategori: 'Upah', nominalLabel: 'Rp 2.0jt', waktu: 'Hari ini, 18.45', status: 'Selesai', detail: 'Riwayat awal kebun' }
+      ]
+    };
+
+    let state = loadAppState();
+    let currentFormType = 'panen';
+    let buahCounter = { buahMasak: 0, buahMentah: 0, lewatMasak: 0 };
+    let toastTimer = null;
+
+    function deepClone(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function hitungNetProfit(s) {
+      return (Number(s.slipTimbangRp) || 0) -
+        (Number(s.biayaOpsRp) || 0) -
+        (Number(s.pupukBiayaRp) || 0) -
+        (Number(s.rawatBiayaRp) || 0);
+    }
+
+    function loadAppState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return deepClone(INITIAL_STATE);
+        const parsed = JSON.parse(raw);
+        return Object.assign(deepClone(INITIAL_STATE), parsed);
+      } catch (err) {
+        return deepClone(INITIAL_STATE);
+      }
+    }
+
+    function saveAppState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.warn('Gagal menyimpan ke localStorage:', err);
+      }
+    }
+
+    function formatRupiah(num) {
+      const n = Number(num) || 0;
+      return 'Rp ' + Math.round(n).toLocaleString('id-ID');
+    }
+
+    function formatKomma(num, decimals) {
+      const n = Number(num) || 0;
+      return n.toFixed(decimals).replace('.', ',');
+    }
+
+    function showToast(msg, variant) {
+      const box = document.getElementById('toastBox');
+      const inner = document.getElementById('toastInner');
+      if (!box || !inner) return;
+      inner.textContent = msg;
+      inner.className = 'max-w-md mx-auto rounded-2xl px-4 py-2.5 text-xs font-extrabold text-white shadow-xl text-center ' +
+        (variant === 'error' ? 'bg-rose-700' : variant === 'info' ? 'bg-sky-800' : 'bg-daun-800');
+      box.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        box.classList.add('hidden');
+      }, 3000);
+    }
+
+    function switchTab(tabName) {
+      const target = ['beranda', 'catat', 'profil'].includes(tabName) ? tabName : 'beranda';
+      state.activeTab = target;
+      saveAppState();
+
+      ['beranda', 'catat', 'profil'].forEach(function (t) {
+        const viewEl = document.getElementById('view-' + t);
+        const navEl = document.getElementById('nav-' + t);
+        if (viewEl) viewEl.classList.toggle('hidden', t !== target);
+        if (navEl) {
+          navEl.className = t === target
+            ? 'flex flex-col items-center justify-center py-1 rounded-xl text-daun-700 font-extrabold text-xs transition'
+            : 'flex flex-col items-center justify-center py-1 rounded-xl text-gray-500 font-semibold text-xs transition';
+        }
+      });
+
+      if (target === 'beranda') renderBeranda();
+      if (target === 'catat') renderRiwayat();
+      if (target === 'profil') renderProfilInfo();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderTrenChart() {
+      const container = document.getElementById('trenChartContainer');
+      if (!container) return;
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+      const vals = Array.isArray(state.trenBulananTon) && state.trenBulananTon.length === 12
+        ? state.trenBulananTon
+        : INITIAL_STATE.trenBulananTon;
+      const maxVal = Math.max(0.6, ...vals);
+
+      container.innerHTML = vals.map(function (v, idx) {
+        const numV = Number(v) || 0;
+        const pct = Math.max(5, Math.min(100, Math.round((numV / maxVal) * 100)));
+        const activeBar = numV > 0;
+        return `
+          <div class="flex-1 flex flex-col items-center justify-end h-full">
+            <div class="w-full max-w-[16px] rounded-t-md transition-all ${activeBar ? 'bg-gradient-to-t from-daun-600 to-daun-400' : 'bg-krem-200/80'}" style="height:${pct}%"></div>
+            <span class="text-[9px] font-bold text-gray-500 mt-1">${months[idx]}</span>
+          </div>
+        `;
+      }).join('');
+
+      const totalTahunan = vals.reduce(function (a, b) { return a + (Number(b) || 0); }, 0);
+      const aktifCount = vals.filter(function (v) { return (Number(v) || 0) > 0; }).length;
+      let topIdx = 11;
+      let topVal = Number(vals[11]) || 0;
+      vals.forEach(function (v, idx) {
+        const numV = Number(v) || 0;
+        if (numV >= topVal) {
+          topVal = numV;
+          topIdx = idx;
+        }
+      });
+      const rataAktif = aktifCount > 0 ? totalTahunan / aktifCount : 0;
+
+      document.getElementById('trenTahunanBadge').textContent = formatKomma(totalTahunan, 1) + ' ton/tahun';
+      document.getElementById('trenTertinggiLabel').textContent = months[topIdx];
+      document.getElementById('trenTertinggiNilai').textContent = formatKomma(topVal, 1) + ' t';
+      document.getElementById('trenRataLabel').textContent = formatKomma(rataAktif, 1);
+      document.getElementById('trenBulanAktifLabel').textContent = String(aktifCount);
+    }
+
+    function renderBeranda() {
+      const totalLuasHa = state.luminBlocks.reduce(function (sum, b) {
+        return sum + (Number(b.luasHa) || 0);
+      }, 0);
+      const jjgPerPokok = state.totalPokokTm > 0 ? (state.totalJanjang / state.totalPokokTm) : 0;
+      const netProfit = hitungNetProfit(state);
+
+      document.getElementById('heroLuasRingkas').textContent =
+        state.luminBlocks.length + ' Blok • ' + formatKomma(totalLuasHa, 2) + ' Ha';
+      document.getElementById('tbsTanggalLabel').textContent = state.tbsTanggal || 'Terakhir dijual 5 Des';
+      document.getElementById('hargaTbsDisplay').innerHTML =
+        formatRupiah(state.hargaTbs) + '<span class="text-xs font-semibold text-gray-500">/kg</span>';
+      document.getElementById('cuacaSuhuDisplay').textContent = (state.cuacaSuhu || 25) + '°';
+      document.getElementById('cuacaKondisiDisplay').textContent = state.cuacaKondisi || 'Berkabut';
+
+      document.getElementById('periodeLabelDisplay').textContent = state.periodeLabel;
+      document.getElementById('netProfitDisplay').textContent = formatRupiah(netProfit);
+      document.getElementById('slipTimbangHero').textContent = formatRupiah(state.slipTimbangRp);
+      document.getElementById('biayaOpsHero').textContent = formatRupiah(state.biayaOpsRp);
+
+      document.getElementById('totalBeratTonDisplay').innerHTML =
+        formatKomma(state.totalBeratTon, 1) + ' <span class="text-xs font-bold">Ton</span>';
+      document.getElementById('jumlahPanenSubDisplay').textContent = state.jumlahPanenCount + 'x pencatatan panen';
+      document.getElementById('totalJanjangDisplay').innerHTML =
+        Math.round(state.totalJanjang) + ' <span class="text-xs font-bold">Jjg</span>';
+      document.getElementById('bjrDisplay').textContent = formatKomma(state.bjrKg, 1);
+      document.getElementById('kgHkDisplay').textContent = String(Math.round(state.kgPerHk));
+      document.getElementById('jjgPokokDisplay').textContent = formatKomma(jjgPerPokok, 2);
+      document.getElementById('totalPokokSubDisplay').textContent = state.totalPokokTm + ' pohon TM';
+
+      document.getElementById('lapPanenTonDisplay').textContent = formatKomma(state.totalBeratTon, 1) + ' Ton';
+      document.getElementById('lapTotalJjgDisplay').textContent = Math.round(state.totalJanjang) + ' Jjg';
+      document.getElementById('lapJumlahPanenDisplay').textContent = state.jumlahPanenCount + 'x';
+      document.getElementById('lapBjrDisplay').textContent = formatKomma(state.bjrKg, 1) + ' kg';
+
+      document.getElementById('lapPupukBiayaDisplay').textContent = formatRupiah(state.pupukBiayaRp);
+      document.getElementById('lapPupukCountDisplay').textContent = state.pupukCount + 'x';
+
+      document.getElementById('lapRawatBiayaDisplay').textContent = formatRupiah(state.rawatBiayaRp);
+      document.getElementById('lapRawatCountDisplay').textContent = state.rawatCount + 'x';
+
+      document.getElementById('lapBiayaOpsDisplay').textContent = formatRupiah(state.biayaOpsRp);
+      document.getElementById('lapUpahDisplay').textContent = formatRupiah(state.upahRp);
+
+      document.getElementById('lapSlipTimbangDisplay').textContent = formatRupiah(state.slipTimbangRp);
+      document.getElementById('lapSlipNettoDisplay').textContent = Number(state.slipTimbangNettoTon).toFixed(1) + ' Ton';
+      document.getElementById('lapSlipCountDisplay').textContent = state.slipTimbangCount + 'x';
+
+      renderTrenChart();
+    }
+
+    function renderRiwayat() {
+      const container = document.getElementById('riwayatListContainer');
+      if (!container) return;
+      const list = state.riwayat.slice(0, 6);
+      if (list.length === 0) {
+        container.innerHTML = '<div class="bg-white rounded-2xl p-4 border border-krem-200 text-xs text-gray-500 text-center">Belum ada riwayat pencatatan.</div>';
+        return;
+      }
+      container.innerHTML = list.map(function (item) {
+        return `
+          <div class="bg-white rounded-2xl p-3.5 border border-krem-200 shadow-card flex items-center justify-between gap-2">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="w-10 h-10 rounded-xl bg-daun-50 border border-daun-200 flex items-center justify-center text-base shrink-0">📝</span>
+              <div class="min-w-0">
+                <div class="text-xs font-extrabold text-gray-900 truncate">${item.kategori}</div>
+                <div class="text-[11px] text-gray-500 truncate">${item.waktu}</div>
+                ${item.detail ? `<div class="text-[10px] text-daun-800 truncate mt-0.5">${item.detail}</div>` : ''}
+              </div>
+            </div>
+            <div class="text-right shrink-0 flex flex-col items-end gap-1">
+              <div class="text-xs font-black text-gray-900">${item.nominalLabel}</div>
+              <div class="flex items-center gap-1">
+                <span class="px-2 py-0.5 rounded-full bg-daun-50 text-daun-700 text-[10px] font-bold">
+                  ${item.status || 'Selesai'}
+                </span>
+                <button type="button" data-action="hapus-riwayat" data-riwayat-id="${item.id}" title="Hapus item" class="px-1.5 py-0.5 rounded-lg bg-rose-50 text-rose-700 text-[10px] font-bold">
+                  ✕
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function hapusRiwayatItem(riwayatId) {
+      state.riwayat = state.riwayat.filter(function (r) { return r.id !== riwayatId; });
+      saveAppState();
+      renderRiwayat();
+      showToast('Item riwayat dihapus.', 'info');
+    }
+
+    function renderProfilInfo() {
+      const totalLuasHa = state.luminBlocks.reduce(function (s, b) { return s + (Number(b.luasHa) || 0); }, 0);
+      const subKebun = document.getElementById('profilInfoKebunSub');
+      if (subKebun) {
+        subKebun.textContent = state.luminBlocks.length + ' Blok (' + formatKomma(totalLuasHa, 2) + ' Ha) • Edit & Salin Teks LUMIN';
+      }
+      const subTenaga = document.getElementById('profilTenagaSub');
+      if (subTenaga) {
+        subTenaga.textContent = state.absensiList.length + ' Catatan absensi pekerja';
+      }
+    }
+
+    function populateBlockSelects() {
+      const ids = ['panenBlok', 'pupukBlok', 'rawatBlok'];
+      ids.forEach(function (id) {
+        const sel = document.getElementById(id);
+        if (!sel) return;
+        const currentVal = sel.value;
+        sel.innerHTML = '<option value="">Pilih Blok...</option>' +
+          state.luminBlocks.map(function (b) {
+            return `<option value="${b.namaBlok}">${b.namaBlok} (${formatKomma(b.luasHa, 2)} Ha • ${b.jumlahPokok} Pkk)</option>`;
+          }).join('');
+        if (currentVal) sel.value = currentVal;
+      });
+    }
+
+    function updateBuahEstimator() {
+      const sumBuah = (buahCounter.buahMasak || 0) + (buahCounter.buahMentah || 0) + (buahCounter.lewatMasak || 0);
+      const manualInput = document.getElementById('panenManualJjg');
+      const manualVal = manualInput && manualInput.value !== '' ? Math.max(0, parseInt(manualInput.value, 10) || 0) : null;
+      const totalJjg = manualVal !== null ? manualVal : sumBuah;
+      const estKg = totalJjg * (Number(state.bjrKg) || 20);
+
+      document.getElementById('valBuahMasak').textContent = String(buahCounter.buahMasak);
+      document.getElementById('valBuahMentah').textContent = String(buahCounter.buahMentah);
+      document.getElementById('valLewatMasak').textContent = String(buahCounter.lewatMasak);
+      document.getElementById('estimasiJjgDisplay').textContent = totalJjg + ' Jjg';
+      document.getElementById('estimasiKgDisplay').textContent = estKg.toLocaleString('id-ID') + ' Kg';
+    }
+
+    function stepBuah(key, delta) {
+      buahCounter[key] = Math.max(0, (buahCounter[key] || 0) + delta);
+      const manualInput = document.getElementById('panenManualJjg');
+      if (manualInput) manualInput.value = '';
+      updateBuahEstimator();
+    }
+
+    function updatePupukEstimator() {
+      const karung = Math.max(0, parseInt(document.getElementById('pupukKarung').value, 10) || 0);
+      const harga = Math.max(0, parseInt(document.getElementById('pupukHargaKarung').value, 10) || 0);
+      const dosis = parseFloat(document.getElementById('pupukDosisKg').value);
+      const convEl = document.getElementById('pupukKonversiInfo');
+      if (convEl) {
+        const kgVal = !isNaN(dosis) && dosis >= 0 ? dosis : 0.75;
+        convEl.textContent = 'Konversi: 1 Kg = 1.000 gr/Pkk (' + formatKomma(kgVal, 2) + ' Kg/Pkk = ' + Math.round(kgVal * 1000) + ' gr/Pkk)';
+      }
+      const el = document.getElementById('pupukEstimasiBiaya');
+      if (el) el.textContent = formatRupiah(karung * harga);
+    }
+
+    function updateTimbangPreview() {
+      const nettoKg = Math.max(0, parseFloat(document.getElementById('timbangNettoKg').value) || 0);
+      const hargaKg = Math.max(0, parseFloat(document.getElementById('timbangHargaKg').value) || 0);
+      const nettoTon = nettoKg / 1000;
+      const totalRp = Math.round(nettoKg * hargaKg);
+      document.getElementById('timbangTonPreview').textContent = formatKomma(nettoTon, 2) + ' Ton';
+      document.getElementById('timbangTotalPreview').textContent = formatRupiah(totalRp);
+    }
+
+    function toggleSemprotBox() {
+      const jenis = document.getElementById('rawatJenisTerpilih').value;
+      const box = document.getElementById('semprotFieldsBox');
+      if (box) {
+        box.classList.toggle('hidden', jenis !== 'Penyemprotan (Semprot)');
+      }
+    }
+
+    function openFormModal(formType) {
+      currentFormType = formType || 'panen';
+      populateBlockSelects();
+
+      const sections = ['absensi', 'panen', 'pupuk', 'rawat', 'biaya', 'timbang'];
+      sections.forEach(function (s) {
+        const el = document.getElementById('section-' + s);
+        if (el) el.classList.toggle('hidden', s !== currentFormType);
+      });
+
+      const titles = {
+        absensi: 'Absensi Pekerja',
+        panen: 'Catat Hasil Panen',
+        pupuk: 'Catat Pemupukan',
+        rawat: 'Catat Perawatan',
+        biaya: 'Catat Biaya Ops',
+        timbang: 'Slip Timbang'
+      };
+      document.getElementById('formModalTitle').textContent = titles[currentFormType] || 'Catat Aktivitas';
+
+      if (currentFormType === 'panen') {
+        buahCounter = { buahMasak: 0, buahMentah: 0, lewatMasak: 0 };
+        document.getElementById('panenManualJjg').value = '';
+        updateBuahEstimator();
+      } else if (currentFormType === 'pupuk') {
+        updatePupukEstimator();
+      } else if (currentFormType === 'rawat') {
+        toggleSemprotBox();
+      } else if (currentFormType === 'timbang') {
+        updateTimbangPreview();
+      }
+
+      document.getElementById('formModalOverlay').classList.remove('hidden');
+    }
+
+    function closeFormModal() {
+      document.getElementById('formModalOverlay').classList.add('hidden');
+    }
+
+    function ambilKoordinatGPS(targetId) {
+      const inputEl = document.getElementById(targetId);
+      if (!inputEl) return;
+      inputEl.value = 'Mengambil GPS...';
+
+      if (!navigator.geolocation) {
+        inputEl.value = '-1.84250, 112.23810 (Baung, Seruyan)';
+        showToast('Koordinat Baung, Seruyan diisikan.', 'info');
+        return;
+      }
+
+      navigator.geolocation.getCurrentPosition(
+        function (pos) {
+          inputEl.value = pos.coords.latitude.toFixed(5) + ', ' + pos.coords.longitude.toFixed(5);
+          showToast('Koordinat GPS berhasil diambil!', 'success');
+        },
+        function () {
+          inputEl.value = '-1.84250, 112.23810 (Baung, Seruyan)';
+          showToast('GPS tidak aktif; koordinat default Baung, Seruyan diisikan.', 'info');
+        },
+        { timeout: 5000 }
+      );
+    }
+
+    function handleActivitySubmit(event) {
+      event.preventDefault();
+      const nowTime = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }).replace('.', ':');
+
+      if (currentFormType === 'absensi') {
+        const nama = document.getElementById('absenNama').value.trim() || 'Pekerja Kebun';
+        const status = document.getElementById('absenStatus').value;
+        const tanggal = document.getElementById('absenTanggal').value || '2026-12-05';
+        const blokKegiatan = document.getElementById('absenBlokKegiatan').value;
+        const catatan = document.getElementById('absenCatatan').value.trim();
+
+        state.absensiList.unshift({
+          id: 'abs-' + Date.now(),
+          nama: nama,
+          status: status,
+          tanggal: tanggal,
+          blokKegiatan: blokKegiatan,
+          catatan: catatan
+        });
+
+        state.riwayat.unshift({
+          id: 'r-' + Date.now(),
+          kategori: 'Absensi — ' + nama,
+          nominalLabel: status,
+          waktu: tanggal + ' • ' + nowTime,
+          status: 'Selesai',
+          detail: blokKegiatan + (catatan ? ' • ' + catatan : '')
+        });
+        showToast('Absensi ' + nama + ' (' + status + ') tersimpan!', 'success');
+      } else if (currentFormType === 'panen') {
+        const tanggal = document.getElementById('panenTanggal').value || '2026-12-05';
+        const blok = document.getElementById('panenBlok').value || 'Blok 01 — Baung Utara';
+        const tenaga = document.getElementById('panenTenaga').value.trim() || 'Tim Panen 1';
+        const ancak = document.getElementById('panenAncak').value.trim() || '-';
+        const gps = document.getElementById('panenGpsManual').value.trim();
+        const catatan = document.getElementById('panenCatatan').value.trim();
+
+        const manualVal = document.getElementById('panenManualJjg').value;
+        const sumBuah = buahCounter.buahMasak + buahCounter.buahMentah + buahCounter.lewatMasak;
+        const jjg = manualVal !== '' ? Math.max(0, parseInt(manualVal, 10) || 0) : sumBuah;
+        const kg = jjg * (Number(state.bjrKg) || 20);
+        const ton = kg / 1000;
+
+        state.totalJanjang = Number(state.totalJanjang) + jjg;
+        state.totalBeratTon = Number((Number(state.totalBeratTon) + ton).toFixed(3));
+        state.jumlahPanenCount = Number(state.jumlahPanenCount) + 1;
+        state.kgPerHk = Math.max(Number(state.kgPerHk), Math.round(kg));
+        state.trenBulananTon[11] = Number((Number(state.trenBulananTon[11] || 0) + ton).toFixed(3));
+
+        state.riwayat.unshift({
+          id: 'r-' + Date.now(),
+          kategori: 'Hasil Panen (' + blok + ')',
+          nominalLabel: formatKomma(ton, 2) + ' Ton (' + jjg + ' Jjg)',
+          waktu: tanggal + ' • ' + nowTime,
+          status: 'Selesai',
+          detail: 'Tenaga: ' + tenaga + ' • ' + ancak + (gps ? ' • GPS: ' + gps : '') + (catatan ? ' • ' + catatan : '')
+        });
+        showToast('Hasil panen (' + jjg + ' Jjg / ' + kg + ' Kg) tersimpan!', 'success');
+      } else if (currentFormType === 'pupuk') {
+        const tanggal = document.getElementById('pupukTanggal').value || '2026-12-05';
+        const blok = document.getElementById('pupukBlok').value || 'Blok 01 — Baung Utara';
+        const jenis = document.getElementById('pupukJenisTerpilih').value || 'Urea';
+        const dosisKg = parseFloat(document.getElementById('pupukDosisKg').value);
+        const finalDosisKg = !isNaN(dosisKg) && dosisKg >= 0 ? dosisKg : 0.75;
+        const karung = Math.max(0, parseInt(document.getElementById('pupukKarung').value, 10) || 0);
+        const hargaKarung = Math.max(0, parseInt(document.getElementById('pupukHargaKarung').value, 10) || 0);
+        const totalBiaya = karung * hargaKarung;
+
+        state.pupukCount = Number(state.pupukCount) + 1;
+        state.pupukBiayaRp = Number(state.pupukBiayaRp) + totalBiaya;
+
+        state.riwayat.unshift({
+          id: 'r-' + Date.now(),
+          kategori: 'Pemupukan ' + jenis + ' (' + blok + ')',
+          nominalLabel: formatRupiah(totalBiaya),
+          waktu: tanggal + ' • ' + nowTime,
+          status: 'Selesai',
+          detail: 'Dosis ' + formatKomma(finalDosisKg, 2) + ' Kg/Pkk (' + Math.round(finalDosisKg * 1000) + ' gr/Pkk) • ' + karung + ' karung'
+        });
+        showToast('Data pemupukan ' + jenis + ' tersimpan!', 'success');
+      } else if (currentFormType === 'rawat') {
+        const jenis = document.getElementById('rawatJenisTerpilih').value || 'Penyemprotan (Semprot)';
+        const blok = document.getElementById('rawatBlok').value || 'Blok 01 — Baung Utara';
+        const tanggal = document.getElementById('rawatTanggal').value || '2026-12-05';
+        const biaya = Math.max(0, parseInt(document.getElementById('rawatBiaya').value, 10) || 0);
+        const gps = document.getElementById('rawatGps').value.trim();
+
+        let detailSemprot = '';
+        if (jenis === 'Penyemprotan (Semprot)') {
+          const bahan = document.getElementById('semprotBahan').value.trim() || '-';
+          const dosis = document.getElementById('semprotDosis').value.trim() || '-';
+          const volume = document.getElementById('semprotVolume').value.trim() || '-';
+          const luasHa = document.getElementById('semprotLuasHa').value.trim() || '-';
+          const alat = document.getElementById('semprotAlat').value.trim() || '-';
+          detailSemprot = ' • Bahan: ' + bahan + ' • Dosis: ' + dosis + ' • Vol: ' + volume + ' • Luas: ' + luasHa + ' Ha • Alat: ' + alat;
+        }
+
+        state.rawatCount = Number(state.rawatCount) + 1;
+        state.rawatBiayaRp = Number(state.rawatBiayaRp) + biaya;
+
+        state.riwayat.unshift({
+          id: 'r-' + Date.now(),
+          kategori: jenis + ' (' + blok + ')',
+          nominalLabel: formatRupiah(biaya),
+          waktu: tanggal + ' • ' + nowTime,
+          status: 'Selesai',
+          detail: 'Blok: ' + blok + detailSemprot + (gps ? ' • GPS: ' + gps : '')
+        });
+        showToast('Aktivitas ' + jenis + ' tersimpan!', 'success');
+      } else if (currentFormType === 'biaya') {
+        const nominal = Math.max(0, parseInt(document.getElementById('biayaNominal').value, 10) || 0);
+        const kategori = document.getElementById('biayaKategoriTerpilih').value || 'Upah';
+        const tanggal = document.getElementById('biayaTanggal').value || '2026-12-05';
+        const ket = document.getElementById('biayaKeterangan').value.trim() || ('Biaya ' + kategori);
+        const bukti = document.getElementById('biayaBukti').value.trim();
+
+        state.biayaOpsRp = Number(state.biayaOpsRp) + nominal;
+        if (kategori === 'Upah') {
+          state.upahRp = Number(state.upahRp) + nominal;
+        }
+
+        state.riwayat.unshift({
+          id: 'r-' + Date.now(),
+          kategori: kategori,
+          nominalLabel: formatRupiah(nominal),
+          waktu: tanggal + ' • ' + nowTime,
+          status: 'Selesai',
+          detail: ket + (bukti ? ' • Bukti: ' + bukti : '')
+        });
+        showToast('Biaya operasional (' + kategori + ') tersimpan!', 'success');
+      } else if (currentFormType === 'timbang') {
+        const nomor = document.getElementById('timbangNomor').value.trim() || 'SLIP-BARU';
+        const tanggal = document.getElementById('timbangTanggal').value || '2026-12-05';
+        const blokPabrik = document.getElementById('timbangBlokPabrik').value.trim() || 'PKS Seruyan';
+        const nettoKg = Math.max(0, parseFloat(document.getElementById('timbangNettoKg').value) || 0);
+        const hargaKg = Math.max(0, parseFloat(document.getElementById('timbangHargaKg').value) || state.hargaTbs);
+        const nettoTon = nettoKg / 1000;
+        const totalRp = Math.round(nettoKg * hargaKg);
+
+        state.slipTimbangRp = Number(state.slipTimbangRp) + totalRp;
+        state.slipTimbangNettoTon = Number((Number(state.slipTimbangNettoTon) + nettoTon).toFixed(3));
+        state.slipTimbangCount = Number(state.slipTimbangCount) + 1;
+        state.hargaTbs = hargaKg || state.hargaTbs;
+
+        state.riwayat.unshift({
+          id: 'r-' + Date.now(),
+          kategori: 'Slip Timbang (' + nomor + ')',
+          nominalLabel: formatRupiah(totalRp),
+          waktu: tanggal + ' • ' + nowTime,
+          status: 'Selesai',
+          detail: blokPabrik + ' • Netto ' + formatKomma(nettoTon, 2) + ' Ton (' + nettoKg + ' Kg) @ ' + formatRupiah(hargaKg) + '/kg'
+        });
+        showToast('Slip timbang ' + formatRupiah(totalRp) + ' tersimpan!', 'success');
+      }
+
+      saveAppState();
+      renderBeranda();
+      renderRiwayat();
+      renderProfilInfo();
+      closeFormModal();
+    }
+
+    function openSubModal(key) {
+      const overlay = document.getElementById('subModalOverlay');
+      const titleEl = document.getElementById('subModalTitle');
+      const bodyEl = document.getElementById('subModalBody');
+      if (!overlay || !titleEl || !bodyEl) return;
+
+      if (key === 'edit-laba-rugi') {
+        titleEl.textContent = 'Edit Laba Rugi & Harga TBS';
+        bodyEl.innerHTML = `
+          <form id="labaRugiEditForm" class="space-y-3">
+            <div class="rounded-xl bg-daun-50 border border-daun-200 p-2.5 text-[11px] text-daun-900">
+              Net Profit dihitung otomatis: <strong>Slip Timbang − Biaya Ops − Pemupukan − Perawatan</strong>.
+            </div>
+            <div>
+              <label class="block font-bold text-gray-700 mb-1">Label Periode</label>
+              <input type="text" id="edPeriodeLabel" value="${state.periodeLabel}" class="w-full rounded-xl border border-gray-200 bg-krem-50 px-3 py-2 font-semibold" />
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block font-bold text-gray-700 mb-1">Slip Timbang (Rp)</label>
+                <input type="number" id="edSlipTimbang" value="${state.slipTimbangRp}" class="w-full rounded-xl border border-gray-200 bg-krem-50 px-3 py-2 font-bold" />
+              </div>
+              <div>
+                <label class="block font-bold text-gray-700 mb-1">Biaya Ops (Rp)</label>
+                <input type="number" id="edBiayaOps" value="${state.biayaOpsRp}" class="w-full rounded-xl border border-gray-200 bg-krem-50 px-3 py-2 font-bold" />
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block font-bold text-gray-700 mb-1">Pemupukan (Rp)</label>
+                <input type="number" id="edPupukBiaya" value="${state.pupukBiayaRp}" class="w-full rounded-xl border border-gray-200 bg-krem-50 px-3 py-2 font-bold" />
+              </div>
+              <div>
+                <label class="block font-bold text-gray-700 mb-1">Perawatan (Rp)</label>
+                <input type="number" id="edRawatBiaya" value="${state.rawatBiayaRp}" class="w-full rounded-xl border border-gray-200 bg-krem-50 px-3 py-2 font-bold" />
+              </div>
+            </div>
+            <div>
+              <label class="block font-bold text-gray-700 mb-1">Harga TBS / Kg (Rp)</label>
+              <input type="number" id="edHargaTbs" value="${state.hargaTbs}" class="w-full rounded-xl border border-gray-200 bg-krem-50 px-3 py-2 font-bold" />
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-daun-700 text-white font-extrabold">
+              💾 Simpan &amp; Hitung Otomatis
+            </button>
+          </form>
+        `;
+        document.getElementById('labaRugiEditForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          state.periodeLabel = document.getElementById('edPeriodeLabel').value.trim() || state.periodeLabel;
+          state.slipTimbangRp = parseInt(document.getElementById('edSlipTimbang').value, 10) || 0;
+          state.biayaOpsRp = parseInt(document.getElementById('edBiayaOps').value, 10) || 0;
+          state.upahRp = state.biayaOpsRp;
+          state.pupukBiayaRp = parseInt(document.getElementById('edPupukBiaya').value, 10) || 0;
+          state.rawatBiayaRp = parseInt(document.getElementById('edRawatBiaya').value, 10) || 0;
+          state.hargaTbs = parseInt(document.getElementById('edHargaTbs').value, 10) || 2900;
+          saveAppState();
+          renderBeranda();
+          closeSubModal();
+          showToast('Laba rugi & harga TBS diperbarui!', 'success');
+        });
+      } else if (key === 'info-kebun') {
+        titleEl.textContent = 'Informasi Kebun & Data Luasan (LUMIN)';
+        const totalHa = state.luminBlocks.reduce(function (s, b) { return s + (Number(b.luasHa) || 0); }, 0);
+        const totalPokok = state.luminBlocks.reduce(function (s, b) { return s + (Number(b.jumlahPokok) || 0); }, 0);
+
+        bodyEl.innerHTML = `
+          <div class="space-y-3">
+            <div class="rounded-2xl bg-daun-50 border border-daun-200 p-3 flex items-center justify-between">
+              <div>
+                <div class="font-black text-daun-900">${state.kebunName}</div>
+                <div class="text-[11px] text-daun-800">${state.ownerName} • ${state.lokasiKebun}</div>
+              </div>
+              <div class="text-right">
+                <div class="text-xs font-black text-daun-900">${formatKomma(totalHa, 2)} Ha</div>
+                <div class="text-[10px] text-daun-700">${totalPokok} Pokok</div>
+              </div>
+            </div>
+
+            <div class="space-y-2.5">
+              ${state.luminBlocks.map(function (b) {
+                return `
+                  <div class="rounded-2xl border border-krem-200 bg-krem-50 p-3 space-y-1.5">
+                    <div class="flex items-start justify-between gap-2">
+                      <div>
+                        <div class="font-black text-gray-900">${b.namaBlok}</div>
+                        <div class="text-[11px] font-bold text-daun-800">Luas: ${formatKomma(b.luasHa, 2)} Ha • Jumlah Pokok: ${b.jumlahPokok} Pokok</div>
+                      </div>
+                      <button type="button" data-action="edit-blok" data-blok-id="${b.id}" class="px-2.5 py-1 rounded-lg bg-white border border-gray-200 font-bold text-[11px] text-gray-800">
+                        ✏️ Edit
+                      </button>
+                    </div>
+                    <div class="text-[11px] text-gray-700">Jenis Bibit: <strong>${b.jenisBibit}</strong></div>
+                    <div class="text-[11px] text-gray-700">Tanggal &amp; Tahun Tanam: <strong>${b.tanggalTanam}</strong></div>
+                    <div class="text-[11px] text-gray-500">Koordinat / Catatan: ${b.koordinatCatatan || '-'}</div>
+                    <div class="flex gap-2 pt-1">
+                      <button type="button" data-action="salin-lumin" data-blok-id="${b.id}" class="flex-1 py-1.5 px-2 rounded-xl bg-daun-700 text-white font-bold text-[11px]">
+                        📋 Salin Teks LUMIN
+                      </button>
+                      ${state.luminBlocks.length > 1 ? `<button type="button" data-action="hapus-blok" data-blok-id="${b.id}" class="py-1.5 px-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 font-bold text-[11px]">Hapus</button>` : ''}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <form id="addLuminBlockForm" class="rounded-2xl border border-emas-300 bg-emas-50/70 p-3 space-y-2">
+              <div class="font-black text-gray-900">+ Tambah Blok Manual untuk LUMIN</div>
+              <input type="text" id="newBlokNama" placeholder="Nama Kebun / Blok (Cth: Blok 04 — Baung Timur)" class="w-full rounded-xl border border-gray-200 bg-white px-3 py-2" required />
+              <div class="grid grid-cols-2 gap-2">
+                <input type="number" step="0.01" id="newBlokLuas" placeholder="Luas Hektare (Cth: 1.50)" class="w-full rounded-xl border border-gray-200 bg-white px-3 py-2" required />
+                <input type="number" id="newBlokPokok" value="320" placeholder="Jumlah Pokok" class="w-full rounded-xl border border-gray-200 bg-white px-3 py-2" required />
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <input type="text" id="newBlokBibit" placeholder="Jenis Bibit (Cth: PPKS Yangambi)" class="w-full rounded-xl border border-gray-200 bg-white px-3 py-2" required />
+                <input type="text" id="newBlokTanam" placeholder="Tgl & Tahun Tanam (Cth: 12/03/2019)" class="w-full rounded-xl border border-gray-200 bg-white px-3 py-2" required />
+              </div>
+              <input type="text" id="newBlokKet" placeholder="Koordinat / Catatan (opsional)" class="w-full rounded-xl border border-gray-200 bg-white px-3 py-2" />
+              <div class="grid grid-cols-2 gap-2 pt-1">
+                <button type="submit" class="py-2.5 px-3 rounded-xl bg-daun-700 text-white font-extrabold">
+                  💾 Simpan Blok
+                </button>
+                <button type="button" data-action="unduh-rekap" class="py-2.5 px-3 rounded-xl gold-pill text-daun-950 font-extrabold">
+                  ⬇️ Unduh Rekap (.txt)
+                </button>
+              </div>
+            </form>
+          </div>
+        `;
+
+        document.getElementById('addLuminBlockForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          const namaBlok = document.getElementById('newBlokNama').value.trim();
+          const luasHa = parseFloat(document.getElementById('newBlokLuas').value) || 0;
+          const jumlahPokok = parseInt(document.getElementById('newBlokPokok').value, 10) || 320;
+          const jenisBibit = document.getElementById('newBlokBibit').value.trim() || '-';
+          const tanggalTanam = document.getElementById('newBlokTanam').value.trim() || '-';
+          const koordinatCatatan = document.getElementById('newBlokKet').value.trim() || 'Input manual LUMIN';
+          if (!namaBlok) return;
+
+          state.luminBlocks.push({
+            id: 'blok-' + Date.now(),
+            namaBlok: namaBlok,
+            luasHa: luasHa,
+            jumlahPokok: jumlahPokok,
+            jenisBibit: jenisBibit,
+            tanggalTanam: tanggalTanam,
+            koordinatCatatan: koordinatCatatan
+          });
+          saveAppState();
+          renderBeranda();
+          renderProfilInfo();
+          openSubModal('info-kebun');
+          showToast('Blok "' + namaBlok + '" ditambahkan!', 'success');
+        });
+      } else if (key === 'detail-produksi' || key === 'laporan-bulanan') {
+        titleEl.textContent = key === 'laporan-bulanan' ? 'Laporan Bulanan (1–5 Des 2026)' : 'Detail Produksi Kebun';
+        const net = hitungNetProfit(state);
+        bodyEl.innerHTML = `
+          <div class="space-y-2.5">
+            <div class="rounded-2xl bg-daun-50 border border-daun-200 p-3 space-y-1.5">
+              <div class="font-black text-daun-900">${state.kebunName} — ${state.ownerName}</div>
+              <div class="text-[11px] text-daun-800">${state.lokasiKebun}</div>
+              <div class="flex justify-between pt-1"><span>Hasil Panen</span><strong>${formatKomma(state.totalBeratTon, 1)} Ton (${Math.round(state.totalJanjang)} Jjg / ${state.jumlahPanenCount}x)</strong></div>
+              <div class="flex justify-between"><span>BJR / Kg per HK</span><strong>${formatKomma(state.bjrKg, 1)} kg / ${Math.round(state.kgPerHk)} kg</strong></div>
+              <div class="flex justify-between"><span>Pemupukan</span><strong>${formatRupiah(state.pupukBiayaRp)} (${state.pupukCount}x)</strong></div>
+              <div class="flex justify-between"><span>Perawatan</span><strong>${formatRupiah(state.rawatBiayaRp)} (${state.rawatCount}x)</strong></div>
+              <div class="flex justify-between"><span>Biaya Operasional</span><strong>${formatRupiah(state.biayaOpsRp)}</strong></div>
+              <div class="flex justify-between"><span>Slip Timbang</span><strong>${formatRupiah(state.slipTimbangRp)}</strong></div>
+              <div class="flex justify-between pt-1 border-t border-daun-200"><span>Net Profit</span><strong class="text-daun-900">${formatRupiah(net)}</strong></div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" data-action="salin-laporan" class="py-2.5 px-3 rounded-xl bg-daun-700 text-white font-extrabold">
+                📋 Salin Ringkasan
+              </button>
+              <button type="button" data-action="unduh-rekap" class="py-2.5 px-3 rounded-xl gold-pill text-daun-950 font-extrabold">
+                ⬇️ Unduh Rekap (.txt)
+              </button>
+            </div>
+          </div>
+        `;
+      } else if (key === 'riwayat-lengkap') {
+        titleEl.textContent = 'Semua Riwayat Pencatatan';
+        bodyEl.innerHTML = state.riwayat.length === 0
+          ? '<div class="rounded-2xl bg-krem-50 border border-krem-200 p-3 text-gray-500">Belum ada riwayat pencatatan.</div>'
+          : state.riwayat.map(function (r) {
+              return `
+                <div class="rounded-2xl border border-krem-200 bg-krem-50 p-3 flex items-center justify-between gap-2">
+                  <div>
+                    <div class="font-extrabold text-gray-900">${r.kategori}</div>
+                    <div class="text-[11px] text-gray-500">${r.waktu}</div>
+                    ${r.detail ? `<div class="text-[10px] text-gray-600 mt-0.5">${r.detail}</div>` : ''}
+                  </div>
+                  <div class="text-right shrink-0">
+                    <div class="font-black text-gray-900">${r.nominalLabel}</div>
+                    <div class="text-[10px] font-bold text-daun-700">${r.status || 'Selesai'}</div>
+                  </div>
+                </div>
+              `;
+            }).join('');
+      } else if (key === 'kalender-jadwal') {
+        titleEl.textContent = 'Kalender Jadwal Kebun';
+        bodyEl.innerHTML = `
+          <div class="space-y-2">
+            <div class="rounded-2xl bg-daun-50 border border-daun-200 p-3">
+              <div class="font-extrabold text-daun-900">• Rotasi Panen &amp; Slip Timbang</div>
+              <p class="mt-0.5">Terakhir dicatat 5 Desember 2026 (0,6 Ton / 30 Jjg) di Baung, Seruyan.</p>
+            </div>
+            <div class="rounded-2xl bg-emas-50 border border-emas-200 p-3">
+              <div class="font-extrabold text-emas-800">• Pemupukan &amp; Penyemprotan (Semprot)</div>
+              <p class="mt-0.5">Acuan dosis 750 gr/Pkk (Urea, RP, MOP, Dolomite, Borax) serta penyemprotan gulma per blok.</p>
+            </div>
+          </div>
+        `;
+      } else if (key === 'target-produksi') {
+        titleEl.textContent = 'Target Produksi Per Blok';
+        bodyEl.innerHTML = state.luminBlocks.map(function (b) {
+          const targetTon = ((Number(b.luasHa) || 0) * 1.4).toFixed(2).replace('.', ',');
+          return `
+            <div class="rounded-2xl border border-krem-200 bg-krem-50 p-3 flex items-center justify-between">
+              <div>
+                <div class="font-extrabold text-gray-900">${b.namaBlok}</div>
+                <div class="text-[11px] text-gray-500">${formatKomma(b.luasHa, 2)} Ha • ${b.jumlahPokok} Pokok</div>
+              </div>
+              <div class="text-right">
+                <div class="text-[10px] text-gray-500">Target Acuan</div>
+                <div class="font-black text-daun-800">${targetTon} Ton</div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      } else if (key === 'tenaga-kerja' || key === 'kehadiran-pekerja' || key === 'produktivitas-pekerja') {
+        titleEl.textContent = key === 'kehadiran-pekerja' ? 'Kehadiran Pekerja' : key === 'produktivitas-pekerja' ? 'Produktivitas Pekerja' : 'Daftar Tenaga Kerja';
+        bodyEl.innerHTML = `
+          <div class="space-y-2.5">
+            ${state.absensiList.length === 0
+              ? '<div class="rounded-2xl bg-krem-50 border border-krem-200 p-3 text-gray-600">Belum ada data kehadiran pekerja. Tekan tombol di bawah untuk mencatat absensi pekerja.</div>'
+              : state.absensiList.map(function (a) {
+                  return `<div class="rounded-2xl border border-krem-200 bg-krem-50 p-3 flex justify-between gap-2"><div><div class="font-extrabold text-gray-900">${a.nama}</div><div class="text-[11px] text-gray-500">${a.tanggal} • ${a.blokKegiatan}${a.catatan ? ' • ' + a.catatan : ''}</div></div><span class="font-extrabold text-daun-800 shrink-0">${a.status}</span></div>`;
+                }).join('')
+            }
+            <button type="button" data-action="open-form-from-sub" data-form="absensi" class="w-full py-2.5 rounded-xl bg-daun-700 text-white font-extrabold">
+              + Catat Absensi Pekerja
+            </button>
+          </div>
+        `;
+      } else if (key === 'peta-tracking') {
+        titleEl.textContent = 'Peta Tracking Pekerjaan (Areal Statement)';
+        bodyEl.innerHTML = `
+          <div class="space-y-2">
+            <div class="rounded-2xl bg-daun-50 border border-daun-200 p-3">
+              <div class="font-black text-daun-900">Lokasi Kebun: ${state.lokasiKebun}</div>
+              <p class="text-[11px] text-daun-800 mt-0.5">Rekap koordinat &amp; blok areal statement per blok:</p>
+            </div>
+            ${state.luminBlocks.map(function (b) {
+              return `<div class="rounded-2xl border border-krem-200 bg-krem-50 p-3"><div class="font-extrabold text-gray-900">${b.namaBlok} (${formatKomma(b.luasHa, 2)} Ha)</div><div class="text-[11px] text-gray-600 mt-0.5">${b.koordinatCatatan || 'Belum ada koordinat khusus'}</div></div>`;
+            }).join('')}
+          </div>
+        `;
+      } else if (key === 'rekomendasi-pupuk') {
+        titleEl.textContent = 'Rekomendasi Pupuk Sawit';
+        bodyEl.innerHTML = `
+          <div class="rounded-2xl bg-daun-50 border border-daun-200 p-3.5 space-y-2">
+            <div class="font-black text-daun-900">Panduan Dosis &amp; Jenis Pupuk</div>
+            <p>• Rekomendasi acuan: <strong>750 gr/Pkk</strong> (0,75 Kg/pohon).</p>
+            <p>• Jenis pupuk tersedia: <strong>Urea</strong>, <strong>RP</strong>, <strong>MOP</strong>, <strong>Dolomite</strong>, dan <strong>Borax</strong>.</p>
+            <p>• Konversi: <strong>1 Kg = 1.000 gr/Pkk</strong>.</p>
+            <button type="button" data-action="open-form-from-sub" data-form="pupuk" class="w-full mt-1 py-2 rounded-xl bg-daun-700 text-white font-extrabold">
+              Buka Form Catat Pemupukan
+            </button>
+          </div>
+        `;
+      } else if (key === 'sop-rawat') {
+        titleEl.textContent = 'SOP Perawatan & Penyemprotan (Semprot)';
+        bodyEl.innerHTML = `
+          <div class="rounded-2xl bg-daun-50 border border-daun-200 p-3.5 space-y-1.5">
+            <div class="font-black text-daun-900">Standar Kerja Perawatan &amp; Semprot</div>
+            <p>• <strong>Penyemprotan (Semprot):</strong> Isi Jenis Herbisida/Bahan Semprot, Dosis/Konsentrasi Semprot, Volume Larutan/Jumlah Tangki, Luas Area Semprot (Ha), dan Alat/Nozel Semprot.</p>
+            <p>• <strong>Perawatan Gawangan, Hama &amp; Penyakit, Kastrasi &amp; Pruning:</strong> Pilih blok lahan, tanggal pengerjaan, dan catat koordinat GPS bila diperlukan.</p>
+          </div>
+        `;
+      } else if (key === 'pulihkan-json') {
+        titleEl.textContent = 'Pulihkan Cadangan JSON';
+        bodyEl.innerHTML = `
+          <div class="space-y-2.5">
+            <p class="text-[11px] text-gray-600">Tempelkan isi file cadangan JSON (<code>.json</code>) yang pernah Anda simpan sebelumnya lalu klik Pulihkan.</p>
+            <textarea id="restoreJsonInput" rows="6" placeholder='{"kebunName":"ADEEVA HANNA PALM OIL",...}' class="w-full rounded-xl border border-gray-200 bg-krem-50 p-2.5 text-[11px] font-mono"></textarea>
+            <button type="button" data-action="apply-restore-json" class="w-full py-2.5 rounded-xl bg-daun-700 text-white font-extrabold">
+              ♻️ Pulihkan Data JSON
+            </button>
+          </div>
+        `;
+      }
+
+      overlay.classList.remove('hidden');
+    }
+
+    function closeSubModal() {
+      document.getElementById('subModalOverlay').classList.add('hidden');
+    }
+
+    function editBlokItem(blokId) {
+      const blok = state.luminBlocks.find(function (b) { return b.id === blokId; });
+      if (!blok) return;
+      document.getElementById('subModalTitle').textContent = 'Edit Data Blok LUMIN';
+      document.getElementById('subModalBody').innerHTML = `
+        <form id="editBlokForm" class="space-y-2.5">
+          <div>
+            <label class="block font-bold text-gray-700 mb-1">Nama Kebun / Blok</label>
+            <input type="text" id="edNamaBlok" value="${blok.namaBlok}" class="w-full rounded-xl border border-gray-200 bg-krem-50 px-3 py-2 font-semibold" required />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block font-bold text-gray-700 mb-1">Luas Hektare (Ha)</label>
+              <input type="number" step="0.01" id="edLuasHa" value="${blok.luasHa}" class="w-full rounded-xl border border-gray-200 bg-krem-50 px-3 py-2 font-bold" required />
+            </div>
+            <div>
+              <label class="block font-bold text-gray-700 mb-1">Jumlah Pokok</label>
+              <input type="number" id="edJumlahPokok" value="${blok.jumlahPokok}" class="w-full rounded-xl border border-gray-200 bg-krem-50 px-3 py-2 font-bold" required />
+            </div>
+          </div>
+          <div>
+            <label class="block font-bold text-gray-700 mb-1">Jenis Bibit</label>
+            <input type="text" id="edJenisBibit" value="${blok.jenisBibit}" class="w-full rounded-xl border border-gray-200 bg-krem-50 px-3 py-2 font-semibold" required />
+          </div>
+          <div>
+            <label class="block font-bold text-gray-700 mb-1">Tanggal &amp; Tahun Tanam</label>
+            <input type="text" id="edTanggalTanam" value="${blok.tanggalTanam}" class="w-full rounded-xl border border-gray-200 bg-krem-50 px-3 py-2 font-semibold" required />
+          </div>
+          <div>
+            <label class="block font-bold text-gray-700 mb-1">Koordinat / Catatan</label>
+            <input type="text" id="edKoordinatCatatan" value="${blok.koordinatCatatan || ''}" class="w-full rounded-xl border border-gray-200 bg-krem-50 px-3 py-2" />
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button type="submit" class="py-2.5 px-3 rounded-xl bg-daun-700 text-white font-extrabold">💾 Simpan</button>
+            <button type="button" data-action="open-sub" data-sub="info-kebun" class="py-2.5 px-3 rounded-xl bg-krem-100 text-gray-800 font-bold">Batal</button>
+          </div>
+        </form>
+      `;
+
+      document.getElementById('editBlokForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        blok.namaBlok = document.getElementById('edNamaBlok').value.trim() || blok.namaBlok;
+        blok.luasHa = parseFloat(document.getElementById('edLuasHa').value) || 0;
+        blok.jumlahPokok = parseInt(document.getElementById('edJumlahPokok').value, 10) || 320;
+        blok.jenisBibit = document.getElementById('edJenisBibit').value.trim() || '-';
+        blok.tanggalTanam = document.getElementById('edTanggalTanam').value.trim() || '-';
+        blok.koordinatCatatan = document.getElementById('edKoordinatCatatan').value.trim();
+        saveAppState();
+        renderBeranda();
+        renderProfilInfo();
+        openSubModal('info-kebun');
+        showToast('Data ' + blok.namaBlok + ' diperbarui!', 'success');
+      });
+    }
+
+    function hapusBlokItem(blokId) {
+      if (state.luminBlocks.length <= 1) return;
+      state.luminBlocks = state.luminBlocks.filter(function (b) { return b.id !== blokId; });
+      saveAppState();
+      renderBeranda();
+      renderProfilInfo();
+      openSubModal('info-kebun');
+      showToast('Blok dihapus.', 'info');
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg, 'success');
+      } catch (err) {
+        showToast('Gagal menyalin teks.', 'error');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function salinTeksLumin(blokId) {
+      const blok = state.luminBlocks.find(function (b) { return b.id === blokId; });
+      if (!blok) return;
+      const lines = [
+        'DATA LUASAN KEBUN — LUMIN',
+        'Kebun: ' + state.kebunName + ' (' + state.ownerName + ')',
+        'Lokasi: ' + state.lokasiKebun,
+        'Nama Kebun / Blok: ' + blok.namaBlok,
+        'Luas Hektare: ' + formatKomma(blok.luasHa, 2) + ' Ha',
+        'Jumlah Pokok: ' + blok.jumlahPokok + ' Pokok',
+        'Jenis Bibit: ' + blok.jenisBibit,
+        'Tanggal & Tahun Tanam: ' + blok.tanggalTanam,
+        'Koordinat / Catatan: ' + (blok.koordinatCatatan || '-')
+      ].join('\n');
+      copyTextToClipboard(lines, 'Teks LUMIN untuk ' + blok.namaBlok + ' disalin!');
+    }
+
+    function salinRingkasanLaporan() {
+      const net = hitungNetProfit(state);
+      const lines = [
+        state.kebunName + ' — ' + state.ownerName,
+        state.lokasiKebun,
+        'Periode: 1–5 Desember 2026',
+        'Harga TBS: ' + formatRupiah(state.hargaTbs) + '/kg',
+        'Hasil Panen: ' + formatKomma(state.totalBeratTon, 1) + ' Ton (' + Math.round(state.totalJanjang) + ' Jjg)',
+        'Pemupukan: ' + formatRupiah(state.pupukBiayaRp) + ' (' + state.pupukCount + 'x)',
+        'Perawatan: ' + formatRupiah(state.rawatBiayaRp) + ' (' + state.rawatCount + 'x)',
+        'Biaya Operasional: ' + formatRupiah(state.biayaOpsRp),
+        'Slip Timbang: ' + formatRupiah(state.slipTimbangRp),
+        'Net Profit: ' + formatRupiah(net)
+      ].join('\n');
+      copyTextToClipboard(lines, 'Ringkasan laporan bulanan disalin!');
+    }
+
+    function unduhRekapTxt() {
+      const totalHa = state.luminBlocks.reduce(function (s, b) { return s + (Number(b.luasHa) || 0); }, 0);
+      const net = hitungNetProfit(state);
+      const blocksText = state.luminBlocks.map(function (b, idx) {
+        return [
+          (idx + 1) + '. ' + b.namaBlok,
+          '   Luas Hektare: ' + formatKomma(b.luasHa, 2) + ' Ha',
+          '   Jumlah Pokok: ' + b.jumlahPokok + ' Pokok',
+          '   Jenis Bibit: ' + b.jenisBibit,
+          '   Tanggal & Tahun Tanam: ' + b.tanggalTanam,
+          '   Koordinat / Catatan: ' + (b.koordinatCatatan || '-')
+        ].join('\n');
+      }).join('\n\n');
+
+      const content = [
+        'ADEEVA HANNA PALM OIL — REKAP LUMIN & KEBUN',
+        'Pemilik: ' + state.ownerName,
+        'Lokasi: ' + state.lokasiKebun,
+        'Periode: 1–5 Desember 2026',
+        'Total Luas: ' + formatKomma(totalHa, 2) + ' Ha (' + state.luminBlocks.length + ' Blok)',
+        '----------------------------------------',
+        blocksText,
+        '----------------------------------------',
+        'Harga TBS: ' + formatRupiah(state.hargaTbs) + '/kg',
+        'Hasil Panen: ' + formatKomma(state.totalBeratTon, 1) + ' Ton (' + Math.round(state.totalJanjang) + ' Jjg)',
+        'Pemupukan: ' + formatRupiah(state.pupukBiayaRp) + ' (' + state.pupukCount + 'x)',
+        'Perawatan: ' + formatRupiah(state.rawatBiayaRp) + ' (' + state.rawatCount + 'x)',
+        'Biaya Operasional: ' + formatRupiah(state.biayaOpsRp),
+        'Slip Timbang: ' + formatRupiah(state.slipTimbangRp),
+        'Net Profit: ' + formatRupiah(net)
+      ].join('\n');
+
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'adeeva-hanna-rekap-kebun.txt';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('File rekap (.txt) berhasil diunduh!', 'success');
+    }
+
+    function cadangkanJson() {
+      const jsonStr = JSON.stringify(state, null, 2);
+      const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'adeeva-hanna-cadangan-kebun.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('File cadangan JSON (.json) diunduh!', 'success');
+    }
+
+    function pulihkanJsonDariInput() {
+      const raw = document.getElementById('restoreJsonInput').value.trim();
+      if (!raw) {
+        showToast('Tempelkan teks JSON terlebih dahulu.', 'error');
+        return;
+      }
+      try {
+        const parsed = JSON.parse(raw);
+        state = Object.assign(deepClone(INITIAL_STATE), parsed);
+        saveAppState();
+        renderBeranda();
+        renderRiwayat();
+        renderProfilInfo();
+        closeSubModal();
+        showToast('Cadangan JSON berhasil dipulihkan!', 'success');
+      } catch (err) {
+        showToast('Format JSON tidak valid.', 'error');
+      }
+    }
+
+    function refreshCuaca() {
+      const list = [
+        { suhu: 25, kondisi: 'Berkabut' },
+        { suhu: 27, kondisi: 'Cerah Berawan' },
+        { suhu: 24, kondisi: 'Gerimis Ringan' }
+      ];
+      const idx = list.findIndex(function (c) {
+        return Number(c.suhu) === Number(state.cuacaSuhu) && c.kondisi === state.cuacaKondisi;
+      });
+      const next = list[(idx + 1) % list.length];
+      state.cuacaSuhu = next.suhu;
+      state.cuacaKondisi = next.kondisi;
+      saveAppState();
+      renderBeranda();
+      showToast('Cuaca Baung, Seruyan: ' + next.suhu + '°, ' + next.kondisi, 'info');
+    }
+
+    function resetAllData() {
+      state = deepClone(INITIAL_STATE);
+      saveAppState();
+      renderBeranda();
+      renderRiwayat();
+      renderProfilInfo();
+      switchTab('beranda');
+      showToast('Data dikembalikan ke kondisi awal (1–5 Desember 2026).', 'info');
+    }
+
+    function bindEvents() {
+      document.addEventListener('click', function (event) {
+        const actionEl = event.target.closest('[data-action]');
+        if (actionEl) {
+          const action = actionEl.getAttribute('data-action');
+          if (action === 'switch-tab') switchTab(actionEl.getAttribute('data-tab'));
+          else if (action === 'open-form') openFormModal(actionEl.getAttribute('data-form'));
+          else if (action === 'open-form-from-sub') {
+            const fType = actionEl.getAttribute('data-form');
+            closeSubModal();
+            openFormModal(fType);
+          } else if (action === 'open-sub') openSubModal(actionEl.getAttribute('data-sub'));
+          else if (action === 'refresh-cuaca') refreshCuaca();
+          else if (action === 'reset-data') resetAllData();
+          else if (action === 'step-buah') stepBuah(actionEl.getAttribute('data-buah'), parseInt(actionEl.getAttribute('data-delta'), 10) || 0);
+          else if (action === 'ambil-gps') ambilKoordinatGPS(actionEl.getAttribute('data-gps-target'));
+          else if (action === 'edit-blok') editBlokItem(actionEl.getAttribute('data-blok-id'));
+          else if (action === 'hapus-blok') hapusBlokItem(actionEl.getAttribute('data-blok-id'));
+          else if (action === 'hapus-riwayat') hapusRiwayatItem(actionEl.getAttribute('data-riwayat-id'));
+          else if (action === 'salin-lumin') salinTeksLumin(actionEl.getAttribute('data-blok-id'));
+          else if (action === 'salin-laporan') salinRingkasanLaporan();
+          else if (action === 'unduh-rekap') unduhRekapTxt();
+          else if (action === 'cadangkan-json') cadangkanJson();
+          else if (action === 'apply-restore-json') pulihkanJsonDariInput();
+          return;
+        }
+
+        const pupukBtn = event.target.closest('.pupuk-jenis-btn');
+        if (pupukBtn) {
+          const jenis = pupukBtn.getAttribute('data-pupuk-jenis');
+          document.getElementById('pupukJenisTerpilih').value = jenis;
+          document.querySelectorAll('.pupuk-jenis-btn').forEach(function (btn) {
+            const active = btn.getAttribute('data-pupuk-jenis') === jenis;
+            btn.className = active
+              ? 'pupuk-jenis-btn py-2 px-2 rounded-xl border-2 border-daun-600 bg-daun-50 text-daun-900 font-extrabold'
+              : 'pupuk-jenis-btn py-2 px-2 rounded-xl border border-gray-200 bg-krem-50 text-gray-800 font-bold';
+          });
+          return;
+        }
+
+        const rawatBtn = event.target.closest('.rawat-jenis-btn');
+        if (rawatBtn) {
+          const jenis = rawatBtn.getAttribute('data-rawat-jenis');
+          document.getElementById('rawatJenisTerpilih').value = jenis;
+          document.querySelectorAll('.rawat-jenis-btn').forEach(function (btn) {
+            const active = btn.getAttribute('data-rawat-jenis') === jenis;
+            btn.className = active
+              ? 'rawat-jenis-btn p-2.5 rounded-xl border-2 border-daun-600 bg-daun-50 text-left active:scale-95 transition'
+              : 'rawat-jenis-btn p-2.5 rounded-xl border border-gray-200 bg-krem-50 text-left active:scale-95 transition';
+          });
+          toggleSemprotBox();
+          return;
+        }
+
+        const biayaBtn = event.target.closest('.biaya-kat-btn');
+        if (biayaBtn) {
+          const kat = biayaBtn.getAttribute('data-biaya-kat');
+          document.getElementById('biayaKategoriTerpilih').value = kat;
+          document.querySelectorAll('.biaya-kat-btn').forEach(function (btn) {
+            const active = btn.getAttribute('data-biaya-kat') === kat;
+            btn.className = active
+              ? 'biaya-kat-btn py-2 px-1.5 rounded-xl border-2 border-daun-600 bg-daun-50 text-daun-900 font-extrabold text-[11px]'
+              : 'biaya-kat-btn py-2 px-1.5 rounded-xl border border-gray-200 bg-krem-50 text-gray-700 font-bold text-[11px]';
+          });
+        }
+      });
+
+      document.getElementById('closeFormModalBtn').addEventListener('click', closeFormModal);
+      document.getElementById('closeSubModalBtn').addEventListener('click', closeSubModal);
+      document.getElementById('activityForm').addEventListener('submit', handleActivitySubmit);
+      document.getElementById('panenManualJjg').addEventListener('input', updateBuahEstimator);
+      document.getElementById('pupukDosisKg').addEventListener('input', updatePupukEstimator);
+      document.getElementById('pupukKarung').addEventListener('input', updatePupukEstimator);
+      document.getElementById('pupukHargaKarung').addEventListener('input', updatePupukEstimator);
+      document.getElementById('timbangNettoKg').addEventListener('input', updateTimbangPreview);
+      document.getElementById('timbangHargaKg').addEventListener('input', updateTimbangPreview);
+
+      document.getElementById('formModalOverlay').addEventListener('click', function (e) {
+        if (e.target === this) closeFormModal();
+      });
+      document.getElementById('subModalOverlay').addEventListener('click', function (e) {
+        if (e.target === this) closeSubModal();
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', function () {
+      bindEvents();
+      renderBeranda();
+      renderRiwayat();
+      renderProfilInfo();
+      switchTab(state.activeTab || 'beranda');
+    });
+  </script>
+</body>
+</html>
